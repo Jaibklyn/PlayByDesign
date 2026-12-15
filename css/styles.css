@@ -122,6 +122,7 @@ p, li { color: inherit; }
 .chip-coral { background: rgba(255, 107, 107, 0.15); color: var(--pbd-coral); }
 
 /* Palette swatches */
+.palette-label { font-size: 0.8rem; color: var(--pbd-muted); margin-bottom: 0.5rem; }
 .swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .swatch {
   display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: var(--pbd-muted);
