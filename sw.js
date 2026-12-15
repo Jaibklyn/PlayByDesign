@@ -1,5 +1,5 @@
 // Bump this when files change (see README)
-const CACHE_VERSION = 'pbd-v1';
+const CACHE_VERSION = 'pbd-v4';
 
 // Must exist or install fails
 const CORE_ASSETS = [
@@ -21,6 +21,9 @@ const CORE_ASSETS = [
 
 // Media files; missing ones are skipped
 const MEDIA_ASSETS = [
+  './assets/images/genwiz-customization.jpg',
+  './assets/images/genwiz-home.jpg',
+  './assets/images/genwiz-shop.jpg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -49,34 +52,19 @@ self.addEventListener('fetch', (event) => {
   // Let video/audio stream from the network
   if (request.headers.has('range')) return;
 
-  // Pages: network first, cached copy when offline
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put('./index.html', copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  // Everything else: cache first
+  // Network first so edits show up right away. If offline, use the saved copy.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
+    // no-cache = always check the server for a newer version
+    fetch(request.mode === 'navigate' ? request : new Request(request, { cache: 'no-cache' }))
+      .then((response) => {
         const isMedia = request.destination === 'video' || request.destination === 'audio';
         if (response.ok && response.type === 'basic' && !isMedia) {
           const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+          const key = request.mode === 'navigate' ? './index.html' : request;
+          caches.open(CACHE_VERSION).then((cache) => cache.put(key, copy));
         }
         return response;
-      });
-    })
+      })
+      .catch(() => caches.match(request.mode === 'navigate' ? './index.html' : request))
   );
 });

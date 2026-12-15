@@ -6,11 +6,11 @@ Every slot on the site is currently a labeled placeholder (a dashed box that sho
 
 | # | Asset | File path | Suggested size / format | Where it appears |
 |---|-------|-----------|-------------------------|------------------|
-| 1 | GenWiz featured screenshot | `assets/images/genwiz-featured.png` | 780 × 1688 px (iPhone screenshot at 2×), PNG or WebP, < 400 KB | Home hero |
-| 2 | GenWiz screenshot: main activity / core loop | `assets/images/genwiz-core-loop.png` | 780 × 1688 px | Tutorial step 2 |
-| 3 | GenWiz screenshot: visual style | `assets/images/genwiz-visual-identity.png` | 780 × 1688 px | Tutorial step 3 |
-| 4 | GenWiz screenshot: navigation | `assets/images/genwiz-navigation.png` | 780 × 1688 px | Tutorial step 4 |
-| 5 | GenWiz screenshot: motivation or reward feature (only if GenWiz has one) | `assets/images/genwiz-gamification.png` | 780 × 1688 px | Tutorial step 5 |
+| 1 | GenWiz hero screenshots (done) | `assets/images/genwiz-customization.jpg`, `genwiz-home.jpg`, `genwiz-shop.jpg` | 780 px wide JPEG | Home hero |
+| 2 | GenWiz screenshot: main activity / core loop | `assets/images/genwiz-core-loop.jpg` | 780 px wide JPEG | Tutorial step 2 |
+| 3 | GenWiz screenshot: visual style | `assets/images/genwiz-visual-identity.jpg` | 780 px wide JPEG | Tutorial step 3 |
+| 4 | GenWiz screenshot: navigation | `assets/images/genwiz-navigation.jpg` | 780 px wide JPEG | Tutorial step 4 |
+| 5 | GenWiz screenshot: motivation or reward feature | `assets/images/genwiz-gamification.jpg` | 780 px wide JPEG | Tutorial step 5 |
 | 6 | Original illustration 1: purpose and audience | `assets/images/illustration-1-purpose.png` | 1600 × 1000 px (16:10), PNG, WebP, or SVG | Tutorial step 1 |
 | 7 | Original illustration 2: visual identity | `assets/images/illustration-2-visual-identity.png` | 1600 × 1000 px (16:10) | Tutorial step 3 |
 | 8 | Original illustration 3: gamification mechanics | `assets/images/illustration-3-gamification.png` | 1600 × 1000 px (16:10) | Tutorial step 5 |
@@ -19,6 +19,10 @@ Every slot on the site is currently a labeled placeholder (a dashed box that sho
 | 11 | Video poster image | `assets/video/tutorial-poster.jpg` | 1280 × 720 px JPG | Tutorial intro |
 | 12 | Video captions | `assets/video/play-by-design-tutorial.vtt` | WebVTT text file | Tutorial intro |
 | 13 | Narrated audio overview (optional; the video narration already covers audio) | `assets/audio/overview-narration.mp3` | MP3, 128 kbps, 1–2 min | Home, case study card |
+
+Also processed and ready for the tutorial: `genwiz-quiz.jpg`, `genwiz-quiz-hub.jpg`, and `genwiz-splash.jpg`.
+
+To convert a full size iPhone screenshot: `sips -s format jpeg -s formatOptions 82 --resampleWidth 780 input.PNG --out output.jpg`.
 
 If your screenshot dimensions differ (for example 1179 × 2556 from a newer iPhone), that is fine. Resize to roughly 780 px wide to keep the files small. The layout keeps a 9 : 19.5 phone ratio.
 

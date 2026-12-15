@@ -39,7 +39,7 @@ Last updated: 2026-12-15. Tests so far ran in headless Google Chrome (desktop) o
 
 - [x] Educational text
 - [x] Application logo (`assets/icons/logo.svg`) and custom icon set (inline SVG sprite in `index.html`)
-- [ ] GenWiz screenshots (placeholders only)
+- [~] GenWiz screenshots: Home hero done (3 screenshots); tutorial slots still placeholders
 - [ ] Three original instructional illustrations (placeholders only)
 - [ ] One annotated engagement-loop diagram (placeholder only)
 - [ ] Original instructional video by the author (placeholder only)

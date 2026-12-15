@@ -70,9 +70,9 @@ The service worker saves files in a versioned cache. When you add or change file
 
 Notes:
 
-- Use relative paths that start with `./` (for example `./assets/images/genwiz-featured.png`) so the site works under `/play-by-design/` on GitHub Pages.
-- CSS and JS are served cache-first, so **you must increase `CACHE_VERSION` after editing them**, or visitors may keep seeing the old version.
-- The page itself (`index.html`) is fetched from the network first when online, so text changes appear right away.
+- Use relative paths that start with `./` (for example `./assets/images/genwiz-quiz.jpg`) so the site works under `/play-by-design/` on GitHub Pages.
+- The service worker always tries the network first, so edits to HTML, CSS, and JS show up on a normal reload. The cache is only used when offline.
+- Still increase `CACHE_VERSION` when you add files to the lists, so the new files get saved for offline use and old caches are cleaned up.
 - Video is streamed from the network and is not cached for offline use (see `docs/requirements.md`).
 
 ## Editing content
