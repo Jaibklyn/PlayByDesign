@@ -112,6 +112,7 @@ p, li { color: inherit; }
 .small-list { padding-left: 1.2rem; margin-bottom: 1rem; }
 .small-list li { margin-bottom: 0.35rem; }
 .small-list li::marker { color: var(--pbd-teal); }
+@media (min-width: 768px) { .two-col { columns: 2; column-gap: 2.5rem; } .two-col li { break-inside: avoid; } }
 .ask { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pbd-gold); margin-bottom: 0.35rem; }
 
 .chip {
