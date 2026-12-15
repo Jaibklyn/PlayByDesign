@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Play by Design logo</title>
+  <!-- Card -->
+  <rect x="6.4" y="6.4" width="51.2" height="51.2" rx="7" fill="#1A2E49"/>
+  <!-- Play triangle (teal) with rounded corners -->
+  <polygon points="25.6,19.8 25.6,44.2 44.8,32" fill="#4ECDC4" stroke="#4ECDC4" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Reward badge (gold) cut out of the card corner -->
+  <circle cx="51.8" cy="12.2" r="6.7" fill="#051526"/>
+  <circle cx="51.8" cy="12.2" r="4.5" fill="#FFD600"/>
+</svg>
