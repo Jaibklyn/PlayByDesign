@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play by Design</title>
+  <meta name="description" content="Play by Design teaches beginners how to design engaging, gamified mobile applications, using the GenWiz iOS trivia app as a case study.">
+  <meta name="theme-color" content="#051526">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Play by Design">
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="0px 0px -60%" tabindex="0">
+
+  <!-- Icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none" aria-hidden="true">
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1-.8-1.3-.8-2.2 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8M10 17h4"/></symbol>
+    <symbol id="i-level" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V4h-4z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8l7 1.5L19 8M12 9.5V14m0 0l-3 6m3-6l3 6"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C10 4 7 4.5 7 6.3 7 8 12 8 12 8zM12 8c2-4 5-3.5 5-1.7C17 8 12 8 12 8z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top pbd-navbar" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <img src="assets/icons/logo.svg" width="34" height="34" alt="">
+        <span class="brand-name">Play by Design</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
+              aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#getting-started">Getting Started</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tutorial">Tutorial</a></li>
+          <li class="nav-item"><a class="nav-link" href="#practice">Practice</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tips">Tips &amp; Resources</a></li>
+        </ul>
+        <button id="installBtn" type="button" class="btn btn-sm btn-pbd-outline ms-lg-3 mt-2 mt-lg-0" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Install app
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- Home -->
+    <section id="home" class="pbd-section section-home" aria-labelledby="home-title">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="eyebrow">A beginner's guide to gamified app design</p>
+            <h1 id="home-title" class="display-title">Play by Design</h1>
+            <p class="tagline">Design. <span class="t-teal">Develop.</span> <span class="t-gold">Engage.</span></p>
+            <p class="lead text-muted-pbd">
+              Play by Design teaches beginners how to plan and design mobile apps that people
+              enjoy coming back to. You will learn how purpose, visual identity, interface design,
+              and game-like mechanics such as experience points, levels, and achievements work
+              together to create an engaging experience.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-pbd" href="#getting-started">Get started
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+              <a class="btn btn-pbd-outline" href="#practice">Try the simulator</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <figure class="media-slot mx-auto hero-shot">
+              <div class="placeholder-box ratio-phone" role="img"
+                   aria-label="Placeholder for a GenWiz screenshot. The real screenshot has not been added yet.">
+                <svg class="icon icon-lg" aria-hidden="true"><use href="#i-image"></use></svg>
+                <span class="ph-type">Screenshot placeholder</span>
+                <span class="ph-file">assets/images/genwiz-featured.png</span>
+                <span class="ph-size">780 × 1688 px</span>
+              </div>
+              <figcaption>GenWiz, the featured case study (screenshot coming soon).</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-lg-4">
+          <h2 class="h4 mb-4">What you will learn</h2>
+          <ul class="row g-3 list-unstyled objectives">
+            <li class="col-md-6 col-xl-4"><div class="pbd-card h-100">
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-check"></use></svg>
+              <p class="mb-0">Define an app's purpose and target audience before designing any screens.</p></div></li>
+            <li class="col-md-6 col-xl-4"><div class="pbd-card h-100">
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-check"></use></svg>
+              <p class="mb-0">Design a core engagement loop that gives users a reason to return.</p></div></li>
+            <li class="col-md-6 col-xl-4"><div class="pbd-card h-100">
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-check"></use></svg>
+              <p class="mb-0">Create a consistent visual identity with color, type, and icons.</p></div></li>
+            <li class="col-md-6 col-xl-4"><div class="pbd-card h-100">
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-check"></use></svg>
+              <p class="mb-0">Plan clear, accessible interfaces and navigation for small screens.</p></div></li>
+            <li class="col-md-6 col-xl-4"><div class="pbd-card h-100">
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-check"></use></svg>
+              <p class="mb-0">Apply XP, levels, achievements, quests, and rewards with purpose.</p></div></li>
+            <li class="col-md-6 col-xl-4"><div class="pbd-card h-100">
+              <svg class="icon text-teal" aria-hidden="true"><use href="#i-check"></use></svg>
+              <p class="mb-0">Test designs with real people and refine them based on evidence.</p></div></li>
+          </ul>
+        </div>
+
+        <div class="pbd-card case-study-intro mt-4">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-8">
+              <p class="eyebrow mb-1">Featured case study</p>
+              <h2 class="h4">GenWiz</h2>
+              <p class="text-muted-pbd mb-2">
+                GenWiz is an iOS trivia app created by the author of this site. Throughout the
+                tutorial, GenWiz screenshots show how each design step looks in a real, shipped app.
+              </p>
+              <p class="author-note mb-0">Author note: add a short description of GenWiz here (who it is for and what makes it engaging).</p>
+            </div>
+            <div class="col-md-4">
+              <div class="placeholder-box ratio-audio" role="img"
+                   aria-label="Placeholder for an optional narrated audio overview. Audio has not been added yet.">
+                <svg class="icon" aria-hidden="true"><use href="#i-audio"></use></svg>
+                <span class="ph-type">Audio placeholder (optional)</span>
+                <span class="ph-file">assets/audio/overview-narration.mp3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Getting Started -->
+    <section id="getting-started" class="pbd-section section-alt" aria-labelledby="gs-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-num">Section 02</p>
+          <h2 id="gs-title" class="section-title">Getting Started</h2>
+          <p class="section-lead">
+            Good apps are planned before they are built. Work through these five areas of
+            preparation and write down your answers. They become the brief you design against.
+          </p>
+        </header>
+
+        <div class="row g-4">
+          <article class="col-md-6 col-lg-4">
+            <div class="pbd-card h-100">
+              <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <h3 class="h5">1. Define the purpose</h3>
+              <p>Describe, in one sentence, the problem your app solves or the experience it offers. A clear purpose helps you decide which features belong and which do not.</p>
+              <p class="ask">Ask yourself</p>
+              <ul class="small-list">
+                <li>Why would someone open this app?</li>
+                <li>What should they feel or achieve after one session?</li>
+              </ul>
+            </div>
+          </article>
+          <article class="col-md-6 col-lg-4">
+            <div class="pbd-card h-100">
+              <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <h3 class="h5">2. Identify your audience</h3>
+              <p>Picture the specific people you are designing for: their age, goals, experience with technology, and when and where they will use the app.</p>
+              <p class="ask">Ask yourself</p>
+              <ul class="small-list">
+                <li>Are they beginners or experts?</li>
+                <li>Do they use the app in short bursts or long sessions?</li>
+              </ul>
+            </div>
+          </article>
+          <article class="col-md-6 col-lg-4">
+            <div class="pbd-card h-100">
+              <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg></span>
+              <h3 class="h5">3. Choose your tools</h3>
+              <p>Pick tools that match your skills and platform. You need something to sketch with, something to prototype with, and something to build with.</p>
+              <ul class="small-list">
+                <li><strong>Sketching:</strong> paper and pencil, or a whiteboard</li>
+                <li><strong>Design and prototyping:</strong> a tool such as Figma</li>
+                <li><strong>Building:</strong> Xcode for iOS, Android Studio for Android, or HTML, CSS, and JavaScript for web apps and PWAs</li>
+              </ul>
+            </div>
+          </article>
+          <article class="col-md-6 col-lg-6">
+            <div class="pbd-card h-100">
+              <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg></span>
+              <h3 class="h5">4. Plan the core user experience</h3>
+              <p>List the few key tasks a user must be able to do, then sketch the path through the app for each one. Keep the most important task no more than a tap or two from launch.</p>
+              <p class="ask">Ask yourself</p>
+              <ul class="small-list">
+                <li>What is the very first thing a new user sees and does?</li>
+                <li>Which screens are essential, and which can wait for a later version?</li>
+              </ul>
+            </div>
+          </article>
+          <article class="col-md-12 col-lg-6">
+            <div class="pbd-card h-100">
+              <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg></span>
+              <h3 class="h5">5. Establish a visual identity</h3>
+              <p>Choose a small, consistent set of colors, fonts, and icon styles that reflect your app's personality. Give each color a job, for example one color for actions and another for rewards.</p>
+              <div class="swatches" aria-label="Example palette used by Play by Design">
+                <span class="swatch" style="--c:#051526">Background</span>
+                <span class="swatch" style="--c:#1A2E49">Surface</span>
+                <span class="swatch" style="--c:#4ECDC4">Action</span>
+                <span class="swatch" style="--c:#FFD600">Reward</span>
+                <span class="swatch" style="--c:#FF6B6B">Alert</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tutorial -->
+    <section id="tutorial" class="pbd-section" aria-labelledby="tut-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-num">Section 03</p>
+          <h2 id="tut-title" class="section-title">Tutorial: Design a Gamified App in Six Steps</h2>
+          <p class="section-lead">
+            Follow these steps in order. Each step explains why it matters, what to do, and a short
+            exercise to try with your own app idea. GenWiz examples show each step in a real app.
+          </p>
+        </header>
+
+        <div class="pbd-card video-card mb-5">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-8">
+              <!--
+                Video (use when the file is ready):
+                <video class="w-100 rounded-4" controls preload="metadata" poster="assets/video/tutorial-poster.jpg">
+                  <source src="assets/video/play-by-design-tutorial.mp4" type="video/mp4">
+                  <track kind="captions" src="assets/video/play-by-design-tutorial.vtt" srclang="en" label="English" default>
+                  Your browser cannot play this video. <a href="assets/video/play-by-design-tutorial.mp4">Download the video</a>.
+                </video>
+              -->
+              <div class="placeholder-box ratio-video" role="img"
+                   aria-label="Placeholder for the narrated instructional video. The video has not been added yet.">
+                <svg class="icon icon-lg" aria-hidden="true"><use href="#i-play"></use></svg>
+                <span class="ph-type">Video placeholder (with narration)</span>
+                <span class="ph-file">assets/video/play-by-design-tutorial.mp4</span>
+                <span class="ph-size">1920 × 1080, MP4 (H.264 + AAC)</span>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <h3 class="h5">Video walkthrough</h3>
+              <p class="text-muted-pbd">A narrated walkthrough of the six steps, created by the author. Captions and a text transcript will accompany the video.</p>
+              <p class="author-note mb-0">Author note: add a one-sentence summary and the video length once recorded.</p>
+            </div>
+          </div>
+        </div>
+
+        <ol class="steps list-unstyled">
+
+          <!-- Step 1 -->
+          <li class="step" id="step-1">
+            <div class="step-marker" aria-hidden="true">1</div>
+            <div class="step-body pbd-card">
+              <h3 class="h4">Define the application's purpose</h3>
+              <p><strong>Why it matters:</strong> Every later decision, from colors to rewards, should support the app's purpose. Without one, features pile up and the experience feels unfocused.</p>
+              <div class="row g-4">
+                <div class="col-lg-6">
+                  <h4 class="h6 text-teal">How to do it</h4>
+                  <ol class="small-list">
+                    <li>Write a one-sentence purpose statement: <em>"[App] helps [audience] [do something] by [how]."</em></li>
+                    <li>List the top three things a user should get from the app.</li>
+                    <li>Cross out any planned feature that does not serve those three things.</li>
+                  </ol>
+                  <div class="try-it">
+                    <strong>Try it:</strong> Write the purpose statement for your app idea in under 20 words.
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <figure class="media-slot">
+                    <div class="placeholder-box ratio-wide" role="img"
+                         aria-label="Placeholder for original illustration 1 about defining purpose and audience. Not yet added.">
+                      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-image"></use></svg>
+                      <span class="ph-type">Illustration 1 placeholder</span>
+                      <span class="ph-file">assets/images/illustration-1-purpose.png</span>
+                      <span class="ph-size">1600 × 1000 px</span>
+                    </div>
+                    <figcaption>Illustration 1: From idea to purpose statement.</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="case-study">
+                <p class="case-label">GenWiz case study</p>
+                <p class="author-note mb-0">Author note: describe GenWiz's purpose in one sentence and who it was designed for.</p>
+              </div>
+            </div>
+          </li>
+
+          <!-- Step 2 -->
+          <li class="step" id="step-2">
+            <div class="step-marker" aria-hidden="true">2</div>
+            <div class="step-body pbd-card">
+              <h3 class="h4">Design the core engagement loop</h3>
+              <p><strong>Why it matters:</strong> The core loop is the small cycle of actions a user repeats every session. If that cycle feels satisfying, people return; if it does not, no amount of extra features will fix it.</p>
+              <div class="loop-steps" role="list" aria-label="A simple core loop">
+                <div class="loop-step" role="listitem"><span>1</span>Trigger<small>A reason to open the app</small></div>
+                <div class="loop-step" role="listitem"><span>2</span>Action<small>The main activity</small></div>
+                <div class="loop-step" role="listitem"><span>3</span>Feedback<small>Immediate, clear response</small></div>
+                <div class="loop-step" role="listitem"><span>4</span>Reward<small>Something earned</small></div>
+                <div class="loop-step" role="listitem"><span>5</span>Progress<small>A visible step forward, then repeat</small></div>
+              </div>
+              <div class="row g-4 mt-1">
+                <div class="col-lg-5">
+                  <h4 class="h6 text-teal">How to do it</h4>
+                  <ol class="small-list">
+                    <li>Name the single main action in your app (for a trivia app, answering a question).</li>
+                    <li>Decide what feedback follows immediately after that action.</li>
+                    <li>Decide what the user earns, and how that progress is shown.</li>
+                    <li>Make sure the loop can be completed in a short session.</li>
+                  </ol>
+                  <div class="try-it">
+                    <strong>Try it:</strong> Draw your app's loop as a circle with four or five labeled stages.
+                  </div>
+                </div>
+                <div class="col-lg-7">
+                  <figure class="media-slot">
+                    <div class="placeholder-box ratio-diagram" role="img"
+                         aria-label="Placeholder for the annotated engagement loop diagram. Not yet added.">
+                      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-loop"></use></svg>
+                      <span class="ph-type">Annotated diagram placeholder</span>
+                      <span class="ph-file">assets/images/engagement-loop-diagram.png</span>
+                      <span class="ph-size">1600 × 1200 px (or SVG)</span>
+                    </div>
+                    <figcaption>Annotated diagram: the core engagement loop, with notes on each stage.</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="case-study">
+                <p class="case-label">GenWiz case study</p>
+                <div class="row g-3 align-items-center">
+                  <div class="col-sm-4 col-md-3">
+                    <div class="placeholder-box ratio-phone ph-small" role="img"
+                         aria-label="Placeholder for a GenWiz screenshot showing its main activity. Not yet added.">
+                      <span class="ph-type">Screenshot</span>
+                      <span class="ph-file">genwiz-core-loop.png</span>
+                    </div>
+                  </div>
+                  <div class="col-sm-8 col-md-9">
+                    <p class="author-note mb-0">Author note: explain what GenWiz's core loop is and how the screenshot shows it.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Step 3 -->
+          <li class="step" id="step-3">
+            <div class="step-marker" aria-hidden="true">3</div>
+            <div class="step-body pbd-card">
+              <h3 class="h4">Establish a visual identity</h3>
+              <p><strong>Why it matters:</strong> A consistent look makes an app feel trustworthy and easy to learn. When colors and shapes always mean the same thing, users stop thinking about the interface and focus on the activity.</p>
+              <div class="row g-4">
+                <div class="col-lg-6">
+                  <h4 class="h6 text-teal">How to do it</h4>
+                  <ol class="small-list">
+                    <li>Choose three to five adjectives for your app's personality (for example: playful, smart, calm).</li>
+                    <li>Pick a background, a surface color, one action color, and one reward color.</li>
+                    <li>Choose one or two readable typefaces and define sizes for titles, body text, and labels.</li>
+                    <li>Design an app icon and a small set of icons in one consistent style.</li>
+                    <li>Check that text and background colors meet contrast guidelines.</li>
+                  </ol>
+                  <div class="try-it">
+                    <strong>Try it:</strong> Build a one-page style sheet with your colors, fonts, and three icons.
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <figure class="media-slot">
+                    <div class="placeholder-box ratio-wide" role="img"
+                         aria-label="Placeholder for original illustration 2 about building a visual identity. Not yet added.">
+                      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-image"></use></svg>
+                      <span class="ph-type">Illustration 2 placeholder</span>
+                      <span class="ph-file">assets/images/illustration-2-visual-identity.png</span>
+                      <span class="ph-size">1600 × 1000 px</span>
+                    </div>
+                    <figcaption>Illustration 2: The building blocks of a visual identity.</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="case-study">
+                <p class="case-label">GenWiz case study</p>
+                <div class="row g-3 align-items-center">
+                  <div class="col-sm-4 col-md-3">
+                    <div class="placeholder-box ratio-phone ph-small" role="img"
+                         aria-label="Placeholder for a GenWiz screenshot showing its visual style. Not yet added.">
+                      <span class="ph-type">Screenshot</span>
+                      <span class="ph-file">genwiz-visual-identity.png</span>
+                    </div>
+                  </div>
+                  <div class="col-sm-8 col-md-9">
+                    <p class="author-note mb-0">Author note: describe GenWiz's colors, typography, and icon choices, and how Play by Design's identity differs.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Step 4 -->
+          <li class="step" id="step-4">
+            <div class="step-marker" aria-hidden="true">4</div>
+            <div class="step-body pbd-card">
+              <h3 class="h4">Design the user interface and navigation</h3>
+              <p><strong>Why it matters:</strong> On a phone, space and attention are limited. Clear layouts and predictable navigation let users reach the core loop quickly and always know where they are.</p>
+              <div class="row g-4">
+                <div class="col-lg-7">
+                  <h4 class="h6 text-teal">How to do it</h4>
+                  <ol class="small-list">
+                    <li>Sketch low-detail wireframes for each essential screen before adding color.</li>
+                    <li>Use a familiar navigation pattern, such as a tab bar for three to five top-level areas.</li>
+                    <li>Put the primary action where thumbs reach easily, usually the lower half of the screen.</li>
+                    <li>Make touch targets large enough to tap accurately (Apple recommends at least 44 × 44 points).</li>
+                    <li>Give every screen one clear focus and a clear way back.</li>
+                  </ol>
+                  <div class="try-it">
+                    <strong>Try it:</strong> Wireframe your app's three most important screens and connect them with arrows.
+                  </div>
+                </div>
+                <div class="col-lg-5">
+                  <div class="case-study mt-0 h-100">
+                    <p class="case-label">GenWiz case study</p>
+                    <div class="row g-3 align-items-center">
+                      <div class="col-5">
+                        <div class="placeholder-box ratio-phone ph-small" role="img"
+                             aria-label="Placeholder for a GenWiz screenshot showing navigation. Not yet added.">
+                          <span class="ph-type">Screenshot</span>
+                          <span class="ph-file">genwiz-navigation.png</span>
+                        </div>
+                      </div>
+                      <div class="col-7">
+                        <p class="author-note mb-0">Author note: explain how users move between GenWiz's main screens.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Step 5 -->
+          <li class="step" id="step-5">
+            <div class="step-marker" aria-hidden="true">5</div>
+            <div class="step-body pbd-card">
+              <h3 class="h4">Introduce gamification mechanics</h3>
+              <p><strong>Why it matters:</strong> Game mechanics make progress visible and give users short-term goals. Used well, they reinforce the app's purpose. Used carelessly, they become noise.</p>
+              <div class="row g-3 mechanics">
+                <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-gold" aria-hidden="true"><use href="#i-star"></use></svg><div><strong>Experience points (XP)</strong><p>Points for completing activities. They measure effort and progress over time.</p></div></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-teal" aria-hidden="true"><use href="#i-level"></use></svg><div><strong>Levels</strong><p>Milestones reached by collecting XP. They turn long-term progress into clear steps.</p></div></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-coral" aria-hidden="true"><use href="#i-trophy"></use></svg><div><strong>Achievements</strong><p>Badges for specific accomplishments. They highlight skills and encourage variety.</p></div></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-teal" aria-hidden="true"><use href="#i-map"></use></svg><div><strong>Quests</strong><p>Short, defined goals such as "answer five questions today." They give each session direction.</p></div></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-gold" aria-hidden="true"><use href="#i-gift"></use></svg><div><strong>Rewards</strong><p>Coins, unlocks, or cosmetic items. They should feel earned and connect to the core activity.</p></div></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-coral" aria-hidden="true"><use href="#i-scale"></use></svg><div><strong>Balance</strong><p>Tune how fast rewards arrive. Too fast feels meaningless; too slow feels discouraging.</p></div></div></div>
+              </div>
+              <div class="row g-4 mt-1">
+                <div class="col-lg-6">
+                  <h4 class="h6 text-teal">How to do it</h4>
+                  <ol class="small-list">
+                    <li>Start with one mechanic, usually XP with a visible progress bar, and add more only when needed.</li>
+                    <li>Tie every reward to the core action from Step 2.</li>
+                    <li>Write the rules down in plain numbers so you can test and adjust them.</li>
+                    <li>Celebrate milestones briefly, then get out of the user's way.</li>
+                  </ol>
+                  <div class="try-it">
+                    <strong>Try it:</strong> Experiment with these mechanics in the <a href="#practice">Practice simulator</a>.
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <figure class="media-slot">
+                    <div class="placeholder-box ratio-wide" role="img"
+                         aria-label="Placeholder for original illustration 3 about gamification mechanics. Not yet added.">
+                      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-image"></use></svg>
+                      <span class="ph-type">Illustration 3 placeholder</span>
+                      <span class="ph-file">assets/images/illustration-3-gamification.png</span>
+                      <span class="ph-size">1600 × 1000 px</span>
+                    </div>
+                    <figcaption>Illustration 3: How XP, levels, achievements, quests, and rewards connect.</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="case-study">
+                <p class="case-label">GenWiz case study</p>
+                <div class="row g-3 align-items-center">
+                  <div class="col-sm-4 col-md-3">
+                    <div class="placeholder-box ratio-phone ph-small" role="img"
+                         aria-label="Placeholder for a GenWiz screenshot showing a motivation or reward feature. Not yet added.">
+                      <span class="ph-type">Screenshot</span>
+                      <span class="ph-file">genwiz-gamification.png</span>
+                    </div>
+                  </div>
+                  <div class="col-sm-8 col-md-9">
+                    <p class="author-note mb-0">Author note: describe which game mechanics GenWiz actually uses and why.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Step 6 -->
+          <li class="step" id="step-6">
+            <div class="step-marker" aria-hidden="true">6</div>
+            <div class="step-body pbd-card">
+              <h3 class="h4">Test and refine the experience</h3>
+              <p><strong>Why it matters:</strong> Designers are too familiar with their own work to see its problems. Watching real people use the app reveals confusing screens, unclear rewards, and pacing problems.</p>
+              <div class="row g-4">
+                <div class="col-lg-6">
+                  <h4 class="h6 text-teal">How to do it</h4>
+                  <ol class="small-list">
+                    <li>Recruit three to five people from your target audience.</li>
+                    <li>Give each person a task, such as "complete one round," and watch without helping.</li>
+                    <li>Note where they hesitate, make mistakes, or lose interest.</li>
+                    <li>Fix the biggest problem first, then test again.</li>
+                  </ol>
+                </div>
+                <div class="col-lg-6">
+                  <h4 class="h6 text-teal">Questions to ask testers</h4>
+                  <ul class="small-list">
+                    <li>What did you think this screen was for?</li>
+                    <li>Was anything confusing or frustrating?</li>
+                    <li>Did the rewards feel earned? Would you come back tomorrow?</li>
+                  </ul>
+                  <div class="try-it">
+                    <strong>Try it:</strong> Run a five-minute test of your wireframes with one person this week.
+                  </div>
+                </div>
+              </div>
+              <div class="case-study">
+                <p class="case-label">GenWiz case study</p>
+                <p class="author-note mb-0">Author note: describe how you tested GenWiz and one change you made because of feedback.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Practice -->
+    <section id="practice" class="pbd-section section-alt" aria-labelledby="practice-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-num">Section 04</p>
+          <h2 id="practice-title" class="section-title">Practice: Gamification Simulator</h2>
+          <p class="section-lead">
+            Complete quick design questions to earn XP and coins, fill the progress bar, level up,
+            and unlock achievements. Watch how each mechanic responds to what you do.
+          </p>
+        </header>
+
+        <div class="notice mb-4" role="note">
+          <strong>Example rules only.</strong> This simulator uses simplified rules written for
+          teaching. They are not GenWiz's actual XP, level, coin, or achievement systems.
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="pbd-card h-100 sim-activity">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 mb-0">Activity</h3>
+                <span class="chip" id="simQuestionCount">Question 1</span>
+              </div>
+              <p class="sim-question" id="simQuestion">Loading…</p>
+              <div class="sim-options" id="simOptions"></div>
+              <div class="sim-feedback" id="simFeedback" role="status" aria-live="polite"></div>
+              <button type="button" class="btn btn-pbd mt-3" id="simNext" hidden>
+                Next question <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="pbd-card h-100 sim-stats">
+              <h3 class="h5">Your progress</h3>
+              <div class="stat-row">
+                <div class="stat">
+                  <span class="stat-label">Level</span>
+                  <span class="stat-value" id="simLevel">1</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label"><svg class="icon text-gold" aria-hidden="true"><use href="#i-star"></use></svg> Total XP</span>
+                  <span class="stat-value" id="simXP">0</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label"><svg class="icon text-gold" aria-hidden="true"><use href="#i-coin"></use></svg> Coins</span>
+                  <span class="stat-value" id="simCoins">0</span>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <div class="d-flex justify-content-between small text-muted-pbd mb-1">
+                  <span id="simProgressLabel">0 / 100 XP to Level 2</span>
+                </div>
+                <div class="xp-bar" role="progressbar" id="simBar" aria-label="Progress to next level"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="xp-fill" id="simBarFill"></div>
+                </div>
+              </div>
+
+              <h4 class="h6 mt-4">Achievements</h4>
+              <ul class="achievements list-unstyled" id="simAchievements"></ul>
+
+              <ul class="sim-log list-unstyled" id="simLog" aria-label="Recent rewards"></ul>
+
+              <button type="button" class="btn btn-sm btn-pbd-ghost mt-2" id="simReset">
+                <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg> Reset simulation
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+          <div class="col-lg-7">
+            <div class="pbd-card h-100">
+              <h3 class="h5">How the mechanics work together</h3>
+              <ol class="small-list">
+                <li><strong>The activity is the core action.</strong> Answering a question is what the user came to do.</li>
+                <li><strong>Feedback comes first.</strong> You immediately learn whether you were right and why, which supports learning.</li>
+                <li><strong>XP measures effort.</strong> Even a wrong answer earns a little XP, so trying is never wasted.</li>
+                <li><strong>Coins reward success.</strong> Only correct answers earn coins, giving a reason to think carefully.</li>
+                <li><strong>Levels and the progress bar show the next goal.</strong> A nearly full bar encourages "just one more."</li>
+                <li><strong>Achievements mark memorable moments,</strong> such as a first answer or a streak.</li>
+              </ol>
+              <p class="text-muted-pbd mb-0">A designer combines these mechanics so that short-term feedback (answers, XP) feeds medium-term goals (levels) and occasional surprises (achievements), all pointing back to the app's purpose.</p>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="pbd-card h-100">
+              <h3 class="h5">Simulator rules <span class="chip chip-coral ms-1">Example</span></h3>
+              <table class="table table-sm rules-table mb-2">
+                <caption class="visually-hidden">Example simulator rules</caption>
+                <tbody>
+                  <tr><th scope="row">Correct answer</th><td>+<span data-rule="xpCorrect"></span> XP, +<span data-rule="coinsCorrect"></span> coins</td></tr>
+                  <tr><th scope="row">Incorrect answer</th><td>+<span data-rule="xpIncorrect"></span> XP</td></tr>
+                  <tr><th scope="row">Level up</th><td>Every <span data-rule="xpPerLevel"></span> XP</td></tr>
+                  <tr><th scope="row">Level-up bonus</th><td>+<span data-rule="levelUpCoins"></span> coins</td></tr>
+                </tbody>
+              </table>
+              <p class="small text-muted-pbd mb-0">Your progress is saved in this browser only, so it works offline. These numbers are set at the top of <code>js/simulator.js</code>; try changing them to see how pacing changes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips & Resources -->
+    <section id="tips" class="pbd-section" aria-labelledby="tips-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-num">Section 05</p>
+          <h2 id="tips-title" class="section-title">Tips &amp; Resources</h2>
+          <p class="section-lead">Practical advice to keep in mind as you design, followed by trusted references for further learning.</p>
+        </header>
+
+        <div class="row g-4">
+          <article class="col-md-6 col-lg-4"><div class="pbd-card h-100">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+            <h3 class="h5">Mobile UI design</h3>
+            <ul class="small-list">
+              <li>Design for one-handed use and keep key actions within thumb reach.</li>
+              <li>Show one main task per screen.</li>
+              <li>Use platform conventions so the app feels familiar.</li>
+              <li>Leave generous spacing around tappable items.</li>
+            </ul>
+          </div></article>
+          <article class="col-md-6 col-lg-4"><div class="pbd-card h-100">
+            <span class="icon-badge icon-badge-gold"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg></span>
+            <h3 class="h5">Meaningful rewards</h3>
+            <ul class="small-list">
+              <li>Reward actions that support the app's purpose, not just time spent.</li>
+              <li>Make rewards useful or expressive, such as unlocks or customization.</li>
+              <li>Explain what was earned and why.</li>
+              <li>Prefer celebrating mastery over pure luck.</li>
+            </ul>
+          </div></article>
+          <article class="col-md-6 col-lg-4"><div class="pbd-card h-100">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-access"></use></svg></span>
+            <h3 class="h5">Accessibility</h3>
+            <ul class="small-list">
+              <li>Meet a contrast ratio of at least 4.5:1 for body text.</li>
+              <li>Never rely on color alone; add icons or labels.</li>
+              <li>Support larger text sizes and screen readers.</li>
+              <li>Respect "reduce motion" settings for animations.</li>
+            </ul>
+          </div></article>
+          <article class="col-md-6 col-lg-4"><div class="pbd-card h-100">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-loop"></use></svg></span>
+            <h3 class="h5">User engagement</h3>
+            <ul class="small-list">
+              <li>Get new users to their first success within a minute.</li>
+              <li>Offer short goals that fit into a few minutes.</li>
+              <li>Give users a reason to return, like new content or a daily goal.</li>
+              <li>Let users see how far they have come.</li>
+            </ul>
+          </div></article>
+          <article class="col-md-6 col-lg-4"><div class="pbd-card h-100">
+            <span class="icon-badge icon-badge-coral"><svg class="icon" aria-hidden="true"><use href="#i-scale"></use></svg></span>
+            <h3 class="h5">Avoid excessive gamification</h3>
+            <ul class="small-list">
+              <li>Do not add points or badges to every action.</li>
+              <li>Avoid guilt-based pressure, such as harsh streak penalties.</li>
+              <li>Keep game layers optional where possible.</li>
+              <li>If rewards distract from the real task, remove some.</li>
+            </ul>
+          </div></article>
+          <article class="col-md-6 col-lg-4"><div class="pbd-card h-100">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-flask"></use></svg></span>
+            <h3 class="h5">Testing</h3>
+            <ul class="small-list">
+              <li>Test early with paper or clickable prototypes.</li>
+              <li>Test on real devices and different screen sizes.</li>
+              <li>Watch what people do, not only what they say.</li>
+              <li>Change one thing at a time and test again.</li>
+            </ul>
+          </div></article>
+        </div>
+
+        <h3 class="h4 mt-5 mb-3">Further learning</h3>
+        <div class="row g-3 resources">
+          <div class="col-md-6"><a class="resource" href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noopener">
+            <span><strong>Apple Human Interface Guidelines</strong><small>Apple's official design guidance for iOS and other platforms.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg><span class="visually-hidden">(opens in a new tab)</span></a></div>
+          <div class="col-md-6"><a class="resource" href="https://m3.material.io/" target="_blank" rel="noopener">
+            <span><strong>Material Design 3</strong><small>Google's design system, with guidance on layout, color, and components.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg><span class="visually-hidden">(opens in a new tab)</span></a></div>
+          <div class="col-md-6"><a class="resource" href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">
+            <span><strong>10 Usability Heuristics (Nielsen Norman Group)</strong><small>Classic principles for evaluating interface design.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg><span class="visually-hidden">(opens in a new tab)</span></a></div>
+          <div class="col-md-6"><a class="resource" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">
+            <span><strong>WCAG Overview (W3C WAI)</strong><small>The international standard for accessible digital content.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg><span class="visually-hidden">(opens in a new tab)</span></a></div>
+          <div class="col-md-6"><a class="resource" href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">
+            <span><strong>WebAIM Contrast Checker</strong><small>Check whether your color pairs are readable.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg><span class="visually-hidden">(opens in a new tab)</span></a></div>
+          <div class="col-md-6"><a class="resource" href="https://web.dev/learn/pwa/" target="_blank" rel="noopener">
+            <span><strong>Learn PWA (web.dev)</strong><small>A free course on building Progressive Web Apps.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg><span class="visually-hidden">(opens in a new tab)</span></a></div>
+          <div class="col-md-6"><a class="resource" href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps" target="_blank" rel="noopener">
+            <span><strong>Progressive Web Apps (MDN)</strong><small>Reference documentation for manifests, service workers, and offline support.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg><span class="visually-hidden">(opens in a new tab)</span></a></div>
+          <div class="col-md-6"><a class="resource" href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noopener">
+            <span><strong>Bootstrap 5 Documentation</strong><small>The responsive framework used to build this site.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg><span class="visually-hidden">(opens in a new tab)</span></a></div>
+        </div>
+        <p class="small text-muted-pbd mt-3">External links require an internet connection.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="pbd-footer">
+    <div class="container d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center">
+      <div class="d-flex align-items-center gap-2">
+        <img src="assets/icons/logo.svg" width="28" height="28" alt="">
+        <span><strong>Play by Design</strong> <span class="text-muted-pbd">· Design. Develop. Engage.</span></span>
+      </div>
+      <p class="small text-muted-pbd mb-0">
+        Final project for CISC 3630 Multimedia Computing, Brooklyn College.
+      </p>
+      <div class="d-flex align-items-center gap-3">
+        <span class="status-pill" id="netStatus" role="status">Online</span>
+        <a href="#home" class="small">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
