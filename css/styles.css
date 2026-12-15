@@ -164,7 +164,6 @@ p, li { color: inherit; }
 .ratio-wide { aspect-ratio: 16 / 10; }
 .ratio-video { aspect-ratio: 16 / 9; }
 .ratio-diagram { aspect-ratio: 4 / 3; }
-.ratio-audio { min-height: 120px; }
 
 .author-note {
   font-size: 0.9rem; color: var(--pbd-gold); border-left: 3px solid var(--pbd-gold);

@@ -18,7 +18,6 @@ Every slot on the site is currently a labeled placeholder (a dashed box that sho
 | 10 | Instructional video with narration | `assets/video/play-by-design-tutorial.mp4` | 1920 × 1080, MP4 (H.264 video + AAC audio), ideally < 50 MB | Tutorial intro |
 | 11 | Video poster image | `assets/video/tutorial-poster.jpg` | 1280 × 720 px JPG | Tutorial intro |
 | 12 | Video captions | `assets/video/play-by-design-tutorial.vtt` | WebVTT text file | Tutorial intro |
-| 13 | Narrated audio overview (optional; the video narration already covers audio) | `assets/audio/overview-narration.mp3` | MP3, 128 kbps, 1–2 min | Home, case study card |
 
 Also processed and ready for the tutorial: `genwiz-quiz.jpg`, `genwiz-quiz-hub.jpg`, and `genwiz-splash.jpg`.
 
@@ -40,15 +39,6 @@ Replace the whole `<div class="placeholder-box ...">…</div>` with the matching
 For the small case-study screenshots, add `class="w-100 rounded-3"`.
 
 **Video:** the exact markup is in an HTML comment directly above the video placeholder in `index.html`. It includes `controls`, a poster, and a captions `<track>`.
-
-**Audio (optional):**
-
-```html
-<audio controls preload="none" class="w-100">
-  <source src="assets/audio/overview-narration.mp3" type="audio/mpeg">
-  Your browser cannot play audio. <a href="assets/audio/overview-narration.mp3">Download the narration</a>.
-</audio>
-```
 
 Add a short text transcript near any audio or video for accessibility.
 

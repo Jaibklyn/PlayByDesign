@@ -22,7 +22,7 @@ Last updated: 2026-12-15. Tests so far ran in headless Google Chrome (desktop) o
 - [x] 3. Tutorial: six steps with media slots
 - [x] 4. Practice: interactive simulator
 - [x] 5. Tips & Resources: six tip areas and eight external resources (all links returned HTTP 200 on 2026-12-15)
-- [ ] GenWiz case-study text written by the author (yellow "Author note" boxes)
+- [~] GenWiz case study text written by the author: Home done; tutorial "Author note" boxes still to fill
 
 ## Simulator
 
@@ -43,7 +43,7 @@ Last updated: 2026-12-15. Tests so far ran in headless Google Chrome (desktop) o
 - [ ] Three original instructional illustrations (placeholders only)
 - [ ] One annotated engagement-loop diagram (placeholder only)
 - [ ] Original instructional video by the author (placeholder only)
-- [ ] Audio or narration (to be provided by the video narration; optional separate audio slot)
+- [ ] Audio or narration (covered by the narrated video)
 - [ ] Captions or transcript for the video
 - [~] Alternative text: placeholders have descriptive labels. Real alt text is needed when images are added.
 - [~] Accessible media controls: native `controls` markup is prepared but not active until the media exists.
