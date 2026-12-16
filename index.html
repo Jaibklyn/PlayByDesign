@@ -274,34 +274,6 @@
           </p>
         </header>
 
-        <!-- video walkthrough (placeholder until the video is recorded) -->
-        <div class="pbd-card video-card mb-5">
-          <div class="row g-4 align-items-center">
-            <div class="col-lg-8">
-              <!--
-                swap this in once the video is done:
-                <video class="w-100 rounded-4" controls preload="metadata" poster="assets/video/tutorial-poster.jpg">
-                  <source src="assets/video/play-by-design-tutorial.mp4" type="video/mp4">
-                  <track kind="captions" src="assets/video/play-by-design-tutorial.vtt" srclang="en" label="English" default>
-                  Your browser cannot play this video. <a href="assets/video/play-by-design-tutorial.mp4">Download the video</a>.
-                </video>
-              -->
-              <div class="placeholder-box ratio-video" role="img"
-                   aria-label="Placeholder for the narrated instructional video. The video has not been added yet.">
-                <svg class="icon icon-lg" aria-hidden="true"><use href="#i-play"></use></svg>
-                <span class="ph-type">Video placeholder (with narration)</span>
-                <span class="ph-file">assets/video/play-by-design-tutorial.mp4</span>
-                <span class="ph-size">1920 × 1080, MP4 (H.264 + AAC)</span>
-              </div>
-            </div>
-            <div class="col-lg-4">
-              <h3 class="h5">Video walkthrough</h3>
-              <p class="text-muted-pbd">I walk through the six steps in this narrated video. Captions and a text transcript will go with it.</p>
-              <p class="author-note mb-0">Author note: add a short summary and the video length once recorded.</p>
-            </div>
-          </div>
-        </div>
-
         <!-- the six steps start here -->
         <ol class="steps list-unstyled">
 
@@ -378,15 +350,43 @@
                   </figure>
                 </div>
               </div>
+
+              <!-- the real GenWiz feedback sounds, with a list that follows along -->
+              <div class="sound-demo">
+                <div class="row g-4 align-items-start">
+                  <div class="col-lg-5">
+                    <h4 class="h6 text-teal mb-2">Hear the feedback</h4>
+                    <p class="small mb-3">Sound is part of feedback too. These are the actual sounds from GenWiz, which I generate with a script so they all share one key and style. Each one plays at a different moment in the loop.</p>
+                    <audio id="feedbackAudio" controls preload="metadata" aria-describedby="feedbackSounds">
+                      <source src="assets/audio/genwiz-feedback-sounds.m4a" type="audio/mp4">
+                      Your browser cannot play this audio. <a href="assets/audio/genwiz-feedback-sounds.m4a">Download the sounds</a>.
+                    </audio>
+                  </div>
+                  <div class="col-lg-7">
+                    <ol class="video-steps list-unstyled mb-0" id="feedbackSounds" data-video="feedbackAudio" aria-label="The sounds in order">
+                    <li><button type="button" data-t="0"><span class="vs-time">0:00</span><span class="vs-stage">Feedback</span><span class="vs-text">Correct answer: a bright chime that rises.</span></button></li>
+                    <li><button type="button" data-t="1.6"><span class="vs-time">0:02</span><span class="vs-stage">Feedback</span><span class="vs-text">Wrong answer: the same chime falling instead, a polite “not quite” rather than a harsh buzzer.</span></button></li>
+                    <li><button type="button" data-t="3.2"><span class="vs-time">0:03</span><span class="vs-stage">Feedback</span><span class="vs-text">Streak milestone: a warm riff joins a correct answer when the streak reaches 5, 10, 15, or 20.</span></button></li>
+                    <li><button type="button" data-t="5"><span class="vs-time">0:05</span><span class="vs-stage">Reward</span><span class="vs-text">Quiz complete: a short build and payoff as the results appear.</span></button></li>
+                    <li><button type="button" data-t="7.3"><span class="vs-time">0:07</span><span class="vs-stage">Reward</span><span class="vs-text">Reward claimed: a warm two note bell for a quest, achievement, or gift.</span></button></li>
+                    <li><button type="button" data-t="8.9"><span class="vs-time">0:09</span><span class="vs-stage">Progress</span><span class="vs-text">Level up: the biggest sound in the app, a charge, a burst as the new level lands, and a small ding.</span></button></li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
               <div class="case-study">
                 <p class="case-label">GenWiz case study</p>
                 <div class="row g-4 align-items-start">
-                  <!-- two screenshots side by side -->
-                  <div class="col-sm-auto shot-pair">
-                    <img class="phone" src="assets/images/genwiz-quiz.jpg" width="780" height="1694" loading="lazy"
-                         alt="GenWiz quiz screen asking which country a flag belongs to, with four answer choices, a progress bar, and a streak of 3.">
-                    <img class="phone" src="assets/images/genwiz-results-score.jpg" width="780" height="1696" loading="lazy"
-                         alt="GenWiz results screen for Capital Quest showing Wiz in an explorer hat reading a map, a score of 8 out of 10, and cards for time, accuracy, and streak.">
+                  <!-- screen recording of one full loop; no sound -->
+                  <div class="col-sm-auto">
+                    <video class="phone video-phone" id="loopVideo" controls muted playsinline preload="metadata"
+                           width="720" height="1566" poster="assets/video/genwiz-core-loop-poster.jpg"
+                           aria-describedby="loopSteps">
+                      <source src="assets/video/genwiz-core-loop.mp4" type="video/mp4">
+                      <track kind="captions" src="assets/video/genwiz-core-loop.vtt" srclang="en" label="Step labels">
+                      Your browser cannot play this video. <a href="assets/video/genwiz-core-loop.mp4">Download the video</a>.
+                    </video>
                   </div>
                   <div class="col-sm">
                     <p class="mb-0">
@@ -397,8 +397,20 @@
                       These systems give players a sense of accomplishment and progression while encouraging them to
                       continue playing and learning.
                     </p>
-                    <!-- what the screenshot shows -->
-                    <p class="shot-note">Screenshots: a Flag Match quiz in progress, and the results screen that follows a quiz, with the score, time, accuracy, and streak.</p>
+
+                    <!-- steps light up as the video plays; tap one to jump there (js/main.js) -->
+                    <h4 class="h6 mt-4 mb-1">Watch the loop in GenWiz</h4>
+                    <p class="shot-note mt-0 mb-2">This 48 second clip has no sound. Follow the steps as they light up, or tap one to jump to it.</p>
+                    <ol class="video-steps list-unstyled mb-0" id="loopSteps" data-video="loopVideo">
+                      <li><button type="button" data-t="0"><span class="vs-time">0:00</span><span class="vs-stage">Trigger</span><span class="vs-text">Home shows daily challenges and a big Play button, a reason to start.</span></button></li>
+                      <li><button type="button" data-t="3"><span class="vs-time">0:03</span><span class="vs-stage">Action</span><span class="vs-text">Pick a quiz in the Quiz Hub, then choose how long and how to answer.</span></button></li>
+                      <li><button type="button" data-t="7"><span class="vs-time">0:07</span><span class="vs-stage">Feedback</span><span class="vs-text">Each correct answer lights up green, and the streak counter climbs.</span></button></li>
+                      <li><button type="button" data-t="25"><span class="vs-time">0:25</span><span class="vs-stage">Feedback</span><span class="vs-text">A wrong answer turns red, and the right one is shown in green.</span></button></li>
+                      <li><button type="button" data-t="39"><span class="vs-time">0:39</span><span class="vs-stage">Feedback</span><span class="vs-text">Results: 9 out of 10, with time, accuracy, and best streak.</span></button></li>
+                      <li><button type="button" data-t="42"><span class="vs-time">0:42</span><span class="vs-stage">Reward</span><span class="vs-text">52 XP and 20 coins arrive once the quiz is finished.</span></button></li>
+                      <li><button type="button" data-t="44"><span class="vs-time">0:44</span><span class="vs-stage">Progress</span><span class="vs-text">The level bar fills toward the next level.</span></button></li>
+                      <li><button type="button" data-t="47"><span class="vs-time">0:47</span><span class="vs-stage">Repeat</span><span class="vs-text">Back on Home, the XP bar has moved forward and Wiz invites another round.</span></button></li>
+                    </ol>
                   </div>
                 </div>
               </div>

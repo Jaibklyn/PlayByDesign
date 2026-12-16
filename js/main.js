@@ -51,6 +51,35 @@
       });
     });
 
+    // Video steps: light up the step that matches the video, and jump there on tap
+    document.querySelectorAll('.video-steps[data-video]').forEach(function (list) {
+      var video = document.getElementById(list.getAttribute('data-video'));
+      var buttons = Array.prototype.slice.call(list.querySelectorAll('button[data-t]'));
+      if (!video || !buttons.length) return;
+
+      function highlight() {
+        var t = video.currentTime;
+        var current = null;
+        buttons.forEach(function (b) { if (Number(b.getAttribute('data-t')) <= t + 0.05) current = b; });
+        buttons.forEach(function (b) {
+          var on = b === current;
+          b.classList.toggle('is-current', on);
+          if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        });
+      }
+      video.addEventListener('timeupdate', highlight);
+      video.addEventListener('seeked', highlight);
+      highlight();
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          video.currentTime = Number(b.getAttribute('data-t'));
+          var playing = video.play();
+          if (playing && playing.catch) playing.catch(function () {});
+        });
+      });
+    });
+
     // Fade in cards on scroll
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion && 'IntersectionObserver' in window) {

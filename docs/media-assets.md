@@ -15,9 +15,9 @@ Every slot on the site is currently a labeled placeholder (a dashed box that sho
 | 7 | Original illustration 2: visual identity board (done) | `assets/images/illustration-2-visual-identity.svg` | 1600 × 1000 px (16:10) | Tutorial step 3 |
 | 8 | Original illustration 3: gamification mechanics map (done) | `assets/images/illustration-3-gamification.svg` | 1600 × 1000 px (16:10) | Tutorial step 5 |
 | 9 | Annotated engagement loop diagram (done) | `assets/images/engagement-loop-diagram.svg` | 1600 × 1200 px (4:3), PNG or SVG | Tutorial step 2 |
-| 10 | Instructional video with narration | `assets/video/play-by-design-tutorial.mp4` | 1920 × 1080, MP4 (H.264 video + AAC audio), ideally < 50 MB | Tutorial intro |
-| 11 | Video poster image | `assets/video/tutorial-poster.jpg` | 1280 × 720 px JPG | Tutorial intro |
-| 12 | Video captions | `assets/video/play-by-design-tutorial.vtt` | WebVTT text file | Tutorial intro |
+| 10 | Video: the core loop in GenWiz (done, silent, synced step list + captions) | `assets/video/genwiz-core-loop.mp4`, `genwiz-core-loop-poster.jpg`, `genwiz-core-loop.vtt` | 720 × 1566 H.264, about 11 MB | Tutorial step 2 |
+| 11 | Optional extra video: earning and spending (rewards, Shop, power up, Badges) | not recorded; only if there is time | phone screen recording, 15 to 40 s | Tutorial step 5 |
+| 12 | Audio: GenWiz feedback sounds (done) | `assets/audio/genwiz-feedback-sounds.m4a` | 11 s AAC, about 100 KB, built from the GenWiz sound set | Tutorial step 2 |
 
 Tutorial step 6 uses `genwiz-avatars.jpg`. Processed but not used yet: `genwiz-leaderboard.jpg` (spare for Tips & Resources or the video).
 

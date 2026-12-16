@@ -203,6 +203,27 @@ p, li { color: inherit; }
 .case-study .phone { max-width: 170px; }
 /* shorter lines are easier to read */
 .case-study p { max-width: 68ch; }
+/* the video gets a bigger phone than the screenshots so its text stays readable */
+.case-study .video-phone { width: 260px; max-width: 100%; display: block; background: #000; }
+
+/* the feedback sounds block in step 2 */
+.sound-demo { margin-top: 1.5rem; padding: 1.1rem 1.25rem; border-radius: 0.75rem; background: var(--pbd-card-inner); border: 1px solid var(--pbd-border); }
+.sound-demo audio { width: 100%; }
+
+/* video steps that light up in sync with the clip */
+.video-steps { display: grid; gap: 0.25rem; }
+.video-steps button {
+  display: grid; grid-template-columns: 2.6rem 5.2rem 1fr; gap: 0.5rem; align-items: baseline; width: 100%;
+  text-align: left; padding: 0.45rem 0.6rem; border-radius: 0.6rem; border: 1px solid transparent;
+  background: transparent; color: var(--pbd-muted); font-size: 0.9rem; transition: background-color 0.2s, color 0.2s;
+}
+.video-steps button:hover { background: rgba(255, 255, 255, 0.04); color: var(--pbd-text); }
+.video-steps .vs-time { font-variant-numeric: tabular-nums; font-size: 0.8rem; }
+.video-steps .vs-stage { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.video-steps button.is-current { background: rgba(78, 205, 196, 0.12); border-color: rgba(78, 205, 196, 0.35); color: var(--pbd-text); }
+.video-steps button.is-current .vs-stage { color: var(--pbd-teal); }
+@media (max-width: 575.98px) { .video-steps button { grid-template-columns: 2.6rem 1fr; } .video-steps .vs-text { grid-column: 2; } }
+
 .shot-pair { display: flex; gap: 0.75rem; }
 .shot-pair .phone { width: 150px; }
 .shot-note { margin: 1rem 0 0; font-size: 0.875rem; color: var(--pbd-muted); }

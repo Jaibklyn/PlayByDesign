@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.000 --> 00:03.000
+Trigger: Home shows daily challenges and a big Play button.
+
+00:03.000 --> 00:07.000
+Action: pick a quiz and choose how to play.
+
+00:07.000 --> 00:25.000
+Feedback: correct answers light up green, and the streak climbs.
+
+00:25.000 --> 00:28.000
+Feedback: a wrong answer turns red, and the right one shows in green.
+
+00:28.000 --> 00:39.000
+Feedback: correct answers light up green, and the streak climbs.
+
+00:39.000 --> 00:42.000
+Results: 9 out of 10, with time, accuracy, and best streak.
+
+00:42.000 --> 00:44.000
+Reward: 52 XP and 20 coins once the quiz is finished.
+
+00:44.000 --> 00:47.000
+Progress: the level bar fills toward the next level.
+
+00:47.000 --> 00:48.200
+Repeat: back on Home, ready for another round.
