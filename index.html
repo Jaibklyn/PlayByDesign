@@ -312,7 +312,7 @@
               <p>Turn your app idea into a clear purpose statement. If you answered the questions in <a href="#getting-started">Getting Started</a>, start from those.</p>
               <p><strong>Why it matters:</strong> Every later decision, from colors to rewards, should support the app's purpose. Without one, features pile up and the experience feels unfocused.</p>
               <div class="row g-4">
-                <div class="col-lg-6">
+                <div class="col-12">
                   <h4 class="h6 text-teal">How to do it</h4>
                   <ol class="small-list">
                     <li>Write a purpose statement in one sentence: <em>"[App] helps [audience] [do something] by [how]."</em></li>
@@ -323,15 +323,10 @@
                     <strong>Try it:</strong> Write the purpose statement for your app idea in under 20 words.
                   </div>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-12">
                   <figure class="media-slot">
-                    <div class="placeholder-box ratio-wide" role="img"
-                         aria-label="Placeholder for original illustration 1 about defining purpose and audience. Not yet added.">
-                      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-image"></use></svg>
-                      <span class="ph-type">Illustration 1 placeholder</span>
-                      <span class="ph-file">assets/images/illustration-1-purpose.png</span>
-                      <span class="ph-size">1600 × 1000 px</span>
-                    </div>
+                    <img class="img-fluid rounded-4" src="assets/images/illustration-1-purpose.svg" width="1600" height="1000" loading="lazy"
+                         alt="Three steps from idea to purpose statement, using GenWiz as the example. 1 Start with an idea: a sticky note reads a trivia app, next to Wiz thinking. 2 Answer three questions: who is it for (trivia fans, from students to adults), what will they do (play quizzes and build general knowledge), and why will they come back (levels, coins, and daily challenges). 3 Write one sentence: the template App helps audience do something by how, filled in as GenWiz helps trivia fans of all ages build general knowledge by turning quizzes into a game.">
                     <figcaption>Illustration 1: From idea to purpose statement.</figcaption>
                   </figure>
                 </div>
@@ -655,8 +650,8 @@
           <p class="section-num">Section 04</p>
           <h2 id="practice-title" class="section-title">Practice: Gamification Simulator</h2>
           <p class="section-lead">
-            Complete quick design questions to earn XP and coins, fill the progress bar, level up,
-            and unlock achievements. Watch how each mechanic responds to what you do.
+            Play a round of eight quick design questions to earn XP and coins, build a streak, level up, and
+            unlock achievements. Stuck on a question? Spend coins on a hint. At the end, see your results for the round.
           </p>
         </header>
 
@@ -666,59 +661,82 @@
           teaching. They are not the actual XP, level, coin, or achievement systems I use in GenWiz.
         </div>
 
-        <div class="row g-4">
-          <!-- left side: the question + answer buttons (filled in by js/simulator.js) -->
-          <div class="col-lg-7">
-            <div class="pbd-card h-100 sim-activity">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="h5 mb-0">Activity</h3>
-                <span class="chip" id="simQuestionCount">Question 1</span>
+        <!-- the game card: status bar, question, answers (filled in by js/simulator.js) -->
+        <div class="pbd-card sim-game">
+          <!-- status bar, like the top of the GenWiz home screen -->
+          <div class="sim-hud">
+            <div class="sim-level">
+              <!-- pops up over the bar when you level up -->
+              <span class="sim-level-badge" id="simLevelBadge" aria-hidden="true"></span>
+              <div class="d-flex justify-content-between align-items-baseline mb-1">
+                <span class="sim-level-name" id="simLevelName">Level <span id="simLevel">1</span></span>
+                <span class="sim-level-xp" id="simProgressLabel">0 / 100 XP</span>
               </div>
+              <div class="xp-bar" role="progressbar" id="simBar" aria-label="Progress to next level"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="xp-fill" id="simBarFill"></div>
+              </div>
+            </div>
+            <ul class="sim-pills list-unstyled" aria-label="Your totals">
+              <li class="sim-pill" title="Total XP">
+                <img src="assets/images/sim/xp.png" alt="" width="28" height="28">
+                <span id="simXP">0</span><span class="visually-hidden"> XP</span>
+              </li>
+              <li class="sim-pill" title="Coins">
+                <img src="assets/images/sim/coin.png" alt="" width="28" height="28">
+                <span id="simCoins">0</span><span class="visually-hidden"> coins</span>
+              </li>
+              <li class="sim-pill" title="Streak: correct answers in a row">
+                <img src="assets/images/sim/streak.png" alt="" width="28" height="28">
+                <span id="simStreak">0</span><span class="visually-hidden"> correct in a row</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- question number + hint -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4 mb-2">
+            <span class="chip" id="simQuestionCount">Question 1</span>
+            <button type="button" class="sim-hint" id="simHint">
+              <img src="assets/images/sim/hint.png" alt="" width="24" height="24">
+              Hint <span class="sim-hint-cost"><span data-rule="hintCost"></span> coins</span>
+            </button>
+          </div>
+          <!-- the questions and the results screen share one spot, so switching never resizes the card -->
+          <div class="sim-stage">
+            <div class="sim-play" id="simPlay">
               <p class="sim-question" id="simQuestion">Loading…</p>
               <div class="sim-options" id="simOptions"></div>
               <div class="sim-feedback" id="simFeedback" role="status" aria-live="polite"></div>
-              <button type="button" class="btn btn-pbd mt-3" id="simNext" hidden>
-                Next question <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-              </button>
+            </div>
+
+            <!-- end of round, like the GenWiz results screen -->
+            <div class="sim-results is-hidden" id="simResults" inert>
+              <img src="assets/images/sim/wiz.png" alt="" width="96" height="96">
+              <h3 class="sim-results-title" id="simResultsTitle" tabindex="-1">Round complete!</h3>
+              <p class="sim-results-score"><span id="simResultsCorrect">0</span> out of <span id="simResultsTotal">8</span></p>
+              <div class="sim-results-cards">
+                <div class="sim-rcard rc-blue"><span>Accuracy</span><strong id="simResultsAccuracy">0%</strong></div>
+                <div class="sim-rcard rc-gold"><span>Best streak</span><strong id="simResultsStreak">0</strong></div>
+                <div class="sim-rcard rc-teal"><span>Hints used</span><strong id="simResultsHints">0</strong></div>
+              </div>
+              <p class="sim-results-earned">
+                This round you earned
+                <img src="assets/images/sim/xp.png" alt="" width="22" height="22"> <strong id="simResultsXP">0</strong> XP and
+                <img src="assets/images/sim/coin.png" alt="" width="22" height="22"> <strong id="simResultsCoins">0</strong> coins.
+              </p>
+              <p class="sim-results-note">In GenWiz, rewards arrive on a screen like this one, once the whole quiz is finished.</p>
             </div>
           </div>
 
-          <!-- right side: level, xp, coins, progress bar, achievements -->
-          <div class="col-lg-5">
-            <div class="pbd-card h-100 sim-stats">
-              <h3 class="h5">Your progress</h3>
-              <div class="stat-row">
-                <div class="stat">
-                  <span class="stat-label">Level</span>
-                  <span class="stat-value" id="simLevel">1</span>
-                </div>
-                <div class="stat">
-                  <span class="stat-label"><svg class="icon text-gold" aria-hidden="true"><use href="#i-star"></use></svg> Total XP</span>
-                  <span class="stat-value" id="simXP">0</span>
-                </div>
-                <div class="stat">
-                  <span class="stat-label"><svg class="icon text-gold" aria-hidden="true"><use href="#i-coin"></use></svg> Coins</span>
-                  <span class="stat-value" id="simCoins">0</span>
-                </div>
-              </div>
-
-              <div class="mt-3">
-                <div class="d-flex justify-content-between small text-muted-pbd mb-1">
-                  <span id="simProgressLabel">0 / 100 XP to Level 2</span>
-                </div>
-                <div class="xp-bar" role="progressbar" id="simBar" aria-label="Progress to next level"
-                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                  <div class="xp-fill" id="simBarFill"></div>
-                </div>
-              </div>
-
-              <h4 class="h6 mt-4">Achievements</h4>
-              <ul class="achievements list-unstyled" id="simAchievements"></ul>
-
-              <ul class="sim-log list-unstyled" id="simLog" aria-label="Recent rewards"></ul>
-
-              <button type="button" class="btn btn-sm btn-pbd-ghost mt-2" id="simReset">
-                <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg> Reset simulation
+          <!-- achievements on the left, buttons on the right -->
+          <div class="sim-footer">
+            <ul class="sim-medals list-unstyled" id="simAchievements" aria-label="Achievements"></ul>
+            <div class="d-flex gap-2 align-items-center">
+              <button type="button" class="btn btn-sm btn-pbd-ghost" id="simReset">
+                <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg> Reset
+              </button>
+              <button type="button" class="btn btn-pbd sim-next" id="simNext" disabled>
+                <span id="simNextLabel">Next question</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
               </button>
             </div>
           </div>
@@ -733,11 +751,12 @@
                 <li><strong>The activity is the core action.</strong> Answering a question is what the user came to do.</li>
                 <li><strong>Feedback comes first.</strong> You immediately learn whether you were right and why, which supports learning.</li>
                 <li><strong>XP measures effort.</strong> Even a wrong answer earns a little XP, so trying is never wasted.</li>
-                <li><strong>Coins reward success.</strong> Only correct answers earn coins, giving a reason to think carefully.</li>
+                <li><strong>Coins reward success.</strong> Only correct answers earn coins, and you can spend them on a hint, so they always lead somewhere.</li>
+                <li><strong>Streaks reward consistency.</strong> Each correct answer in a row adds to your streak, and a wrong answer resets it.</li>
                 <li><strong>Levels and the progress bar show the next goal.</strong> A nearly full bar encourages "just one more."</li>
                 <li><strong>Achievements mark memorable moments,</strong> such as a first answer or a streak.</li>
               </ol>
-              <p class="text-muted-pbd mb-0">A designer combines these mechanics so that short-term feedback (answers, XP) feeds medium-term goals (levels) and occasional surprises (achievements), all pointing back to the app's purpose.</p>
+              <p class="text-muted-pbd mb-0">Here, rewards arrive after every answer so you can watch each mechanic react right away. GenWiz works differently: XP and coins arrive once a whole quiz is finished. Deciding when rewards arrive is part of balancing an app.</p>
             </div>
           </div>
           <div class="col-lg-5">
@@ -750,10 +769,11 @@
                   <tr><th scope="row">Correct answer</th><td>+<span data-rule="xpCorrect"></span> XP, +<span data-rule="coinsCorrect"></span> coins</td></tr>
                   <tr><th scope="row">Incorrect answer</th><td>+<span data-rule="xpIncorrect"></span> XP</td></tr>
                   <tr><th scope="row">Level up</th><td>Every <span data-rule="xpPerLevel"></span> XP</td></tr>
-                  <tr><th scope="row">Level-up bonus</th><td>+<span data-rule="levelUpCoins"></span> coins</td></tr>
+                  <tr><th scope="row">Level up bonus</th><td>+<span data-rule="levelUpCoins"></span> coins</td></tr>
+                  <tr><th scope="row">Hint</th><td>Costs <span data-rule="hintCost"></span> coins, removes two wrong answers</td></tr>
                 </tbody>
               </table>
-              <p class="small text-muted-pbd mb-0">Your progress is saved in this browser only, so it works offline. These numbers are set at the top of <code>js/simulator.js</code>; try changing them to see how pacing changes.</p>
+              <p class="small text-muted-pbd mb-0">With these numbers, each level takes <span data-rule="answersPerLevel"></span> correct answers. More XP per level slows players down, and less makes levels feel cheap. That tradeoff is the <a href="#step-5">Balance</a> mechanic from Step 5.</p>
             </div>
           </div>
         </div>

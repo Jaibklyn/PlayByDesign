@@ -32,6 +32,7 @@ Last updated: 2026-12-15. Tests so far ran in headless Google Chrome (desktop) o
 - [x] Level display and progress bar
 - [x] Unlock achievements (3)
 - [x] Reset
+- [x] Extras: hint that costs coins, streak counter, level up animation, and an end of round results screen (tested by clicking through full rounds in headless Chrome at 320, 390, and 1440 px)
 - [x] Explanation of how the mechanics work together and why designers use them
 - [x] Clearly labeled as example rules, not GenWiz's production systems
 - [x] Works offline (tested by reloading with the network disabled)
@@ -41,7 +42,7 @@ Last updated: 2026-12-15. Tests so far ran in headless Google Chrome (desktop) o
 - [x] Educational text
 - [x] Application logo (`assets/icons/logo.svg`) and custom icon set (inline SVG sprite in `index.html`)
 - [x] GenWiz screenshots: Home hero (3) and every tutorial case study slot (steps 2 to 5), checked in Chrome at 1440 px
-- [~] Three original instructional illustrations: 2 (visual identity board) approved; 3 (mechanics map) in, waiting on author approval; 1 still a placeholder. Both AI drafted from GenWiz's real tokens and art
+- [~] Three original instructional illustrations: all three are in (1 idea to purpose statement, 2 visual identity board, 3 mechanics map), AI drafted from GenWiz's real tokens and art. 2 approved; 1 and 3 waiting on author approval
 - [x] One annotated engagement loop diagram (`engagement-loop-diagram.svg`, AI drafted from the author's GenWiz notes, approved by the author; checked in Chrome at 1440 px)
 - [ ] Original instructional video by the author (placeholder only)
 - [ ] Audio or narration (covered by the narrated video)

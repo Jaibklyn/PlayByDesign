@@ -11,7 +11,7 @@ Every slot on the site is currently a labeled placeholder (a dashed box that sho
 | 3 | GenWiz screenshots: visual style (done) | `assets/images/genwiz-splash.jpg`, `genwiz-quiz-hub.jpg` | 780 px wide JPEG | Tutorial step 3 |
 | 4 | GenWiz screenshots: navigation (done) | `assets/images/genwiz-home.jpg`, `genwiz-quiz-hub.jpg` | 780 px wide JPEG | Tutorial step 4 |
 | 5 | GenWiz screenshots: motivation and rewards (done) | `assets/images/genwiz-results-rewards.jpg`, `genwiz-badges.jpg` | 780 px wide JPEG | Tutorial step 5 |
-| 6 | Original illustration 1: purpose and audience | `assets/images/illustration-1-purpose.png` | 1600 × 1000 px (16:10), PNG, WebP, or SVG | Tutorial step 1 |
+| 6 | Original illustration 1: from idea to purpose statement (done) | `assets/images/illustration-1-purpose.svg` | 1600 × 1000 px (16:10), PNG, WebP, or SVG | Tutorial step 1 |
 | 7 | Original illustration 2: visual identity board (done) | `assets/images/illustration-2-visual-identity.svg` | 1600 × 1000 px (16:10) | Tutorial step 3 |
 | 8 | Original illustration 3: gamification mechanics map (done) | `assets/images/illustration-3-gamification.svg` | 1600 × 1000 px (16:10) | Tutorial step 5 |
 | 9 | Annotated engagement loop diagram (done) | `assets/images/engagement-loop-diagram.svg` | 1600 × 1200 px (4:3), PNG or SVG | Tutorial step 2 |

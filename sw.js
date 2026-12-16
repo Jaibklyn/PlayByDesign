@@ -1,5 +1,5 @@
 // Bump this when files change (see README)
-const CACHE_VERSION = 'pbd-v10';
+const CACHE_VERSION = 'pbd-v16';
 
 // Must exist or install fails
 const CORE_ASSETS = [
@@ -9,6 +9,12 @@ const CORE_ASSETS = [
   './css/styles.css',
   './js/main.js',
   './js/simulator.js',
+  './assets/images/sim/xp.png',
+  './assets/images/sim/coin.png',
+  './assets/images/sim/streak.png',
+  './assets/images/sim/hint.png',
+  './assets/images/sim/medal.png',
+  './assets/images/sim/wiz.png',
   './assets/vendor/bootstrap/bootstrap.min.css',
   './assets/vendor/bootstrap/bootstrap.bundle.min.js',
   './assets/icons/logo.svg',
@@ -32,6 +38,7 @@ const MEDIA_ASSETS = [
   './assets/images/genwiz-badges.jpg',
   './assets/images/genwiz-avatars.jpg',
   './assets/images/engagement-loop-diagram.svg',
+  './assets/images/illustration-1-purpose.svg',
   './assets/images/illustration-2-visual-identity.svg',
   './assets/images/illustration-3-gamification.svg'
 ];
