@@ -198,6 +198,8 @@ p, li { color: inherit; }
   margin-top: 1.5rem; padding: 1.1rem 1.25rem; border-radius: 0.75rem;
   background: var(--pbd-card-inner); border: 1px solid var(--pbd-border);
 }
+/* keep the phone screenshots in case studies from getting huge */
+.case-study .phone { max-width: 200px; }
 .case-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pbd-coral); margin-bottom: 0.6rem; }
 
 /* Core loop strip */

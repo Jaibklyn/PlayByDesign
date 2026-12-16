@@ -24,7 +24,9 @@ const MEDIA_ASSETS = [
   './assets/images/genwiz-customization.jpg',
   './assets/images/genwiz-home.jpg',
   './assets/images/genwiz-shop.jpg',
-  './assets/images/genwiz-quiz.jpg'
+  './assets/images/genwiz-quiz.jpg',
+  './assets/images/genwiz-splash.jpg',
+  './assets/images/engagement-loop-diagram.svg'
 ];
 
 self.addEventListener('install', (event) => {
