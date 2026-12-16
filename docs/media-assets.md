@@ -9,11 +9,11 @@ Every slot on the site is currently a labeled placeholder (a dashed box that sho
 | 1 | GenWiz hero screenshots (done) | `assets/images/genwiz-customization.jpg`, `genwiz-home.jpg`, `genwiz-shop.jpg` | 780 px wide JPEG | Home hero |
 | 2 | GenWiz screenshot: main activity / core loop (done) | `assets/images/genwiz-quiz.jpg` | 780 px wide JPEG | Tutorial step 2 |
 | 3 | GenWiz screenshots: visual style (done) | `assets/images/genwiz-splash.jpg`, `genwiz-quiz-hub.jpg` | 780 px wide JPEG | Tutorial step 3 |
-| 4 | GenWiz screenshot: navigation | `assets/images/genwiz-navigation.jpg` | 780 px wide JPEG | Tutorial step 4 |
-| 5 | GenWiz screenshot: motivation or reward feature | `assets/images/genwiz-gamification.jpg` | 780 px wide JPEG | Tutorial step 5 |
+| 4 | GenWiz screenshots: navigation (done) | `assets/images/genwiz-home.jpg`, `genwiz-quiz-hub.jpg` | 780 px wide JPEG | Tutorial step 4 |
+| 5 | GenWiz screenshots: motivation and rewards (done) | `assets/images/genwiz-shop.jpg`, `genwiz-customization.jpg` | 780 px wide JPEG | Tutorial step 5 |
 | 6 | Original illustration 1: purpose and audience | `assets/images/illustration-1-purpose.png` | 1600 × 1000 px (16:10), PNG, WebP, or SVG | Tutorial step 1 |
 | 7 | Original illustration 2: visual identity board (done) | `assets/images/illustration-2-visual-identity.svg` | 1600 × 1000 px (16:10) | Tutorial step 3 |
-| 8 | Original illustration 3: gamification mechanics | `assets/images/illustration-3-gamification.png` | 1600 × 1000 px (16:10) | Tutorial step 5 |
+| 8 | Original illustration 3: gamification mechanics map (done) | `assets/images/illustration-3-gamification.svg` | 1600 × 1000 px (16:10) | Tutorial step 5 |
 | 9 | Annotated engagement loop diagram (done) | `assets/images/engagement-loop-diagram.svg` | 1600 × 1200 px (4:3), PNG or SVG | Tutorial step 2 |
 | 10 | Instructional video with narration | `assets/video/play-by-design-tutorial.mp4` | 1920 × 1080, MP4 (H.264 video + AAC audio), ideally < 50 MB | Tutorial intro |
 | 11 | Video poster image | `assets/video/tutorial-poster.jpg` | 1280 × 720 px JPG | Tutorial intro |

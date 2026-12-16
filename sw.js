@@ -1,5 +1,5 @@
 // Bump this when files change (see README)
-const CACHE_VERSION = 'pbd-v7';
+const CACHE_VERSION = 'pbd-v8';
 
 // Must exist or install fails
 const CORE_ASSETS = [
@@ -28,7 +28,8 @@ const MEDIA_ASSETS = [
   './assets/images/genwiz-splash.jpg',
   './assets/images/genwiz-quiz-hub.jpg',
   './assets/images/engagement-loop-diagram.svg',
-  './assets/images/illustration-2-visual-identity.svg'
+  './assets/images/illustration-2-visual-identity.svg',
+  './assets/images/illustration-3-gamification.svg'
 ];
 
 self.addEventListener('install', (event) => {

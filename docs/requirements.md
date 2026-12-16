@@ -40,8 +40,8 @@ Last updated: 2026-12-15. Tests so far ran in headless Google Chrome (desktop) o
 
 - [x] Educational text
 - [x] Application logo (`assets/icons/logo.svg`) and custom icon set (inline SVG sprite in `index.html`)
-- [~] GenWiz screenshots: Home hero done (3 screenshots); tutorial steps 2 (quiz) and 3 (splash) done; steps 4 and 5 still placeholders
-- [~] Three original instructional illustrations: 2 (visual identity board, AI drafted from GenWiz's real tokens and art) is in, waiting on author approval; 1 and 3 still placeholders
+- [x] GenWiz screenshots: Home hero (3) and every tutorial case study slot (steps 2 to 5), checked in Chrome at 1440 px
+- [~] Three original instructional illustrations: 2 (visual identity board) approved; 3 (mechanics map) in, waiting on author approval; 1 still a placeholder. Both AI drafted from GenWiz's real tokens and art
 - [x] One annotated engagement loop diagram (`engagement-loop-diagram.svg`, AI drafted from the author's GenWiz notes, approved by the author; checked in Chrome at 1440 px)
 - [ ] Original instructional video by the author (placeholder only)
 - [ ] Audio or narration (covered by the narrated video)

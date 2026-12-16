@@ -472,13 +472,14 @@
             <div class="step-marker" aria-hidden="true">4</div>
             <div class="step-body pbd-card">
               <h3 class="h4">Design the user interface and navigation</h3>
+              <p>In this step you'll turn your app's key tasks into screens and decide how people move between them. If you listed key tasks in <a href="#getting-started">Getting Started</a>, start from those.</p>
               <p><strong>Why it matters:</strong> On a phone, space and attention are limited. Clear layouts and predictable navigation let users reach the core loop quickly and always know where they are.</p>
               <div class="row g-4">
-                <div class="col-lg-7">
+                <div class="col-12">
                   <h4 class="h6 text-teal">How to do it</h4>
                   <ol class="small-list">
-                    <li>Sketch low-detail wireframes for each essential screen before adding color.</li>
-                    <li>Use a familiar navigation pattern, such as a tab bar for three to five top-level areas.</li>
+                    <li>Sketch simple wireframes for each essential screen before adding color.</li>
+                    <li>Use a familiar navigation pattern, such as a tab bar for three to five main areas.</li>
                     <li>Put the primary action where thumbs reach easily, usually the lower half of the screen.</li>
                     <li>Make touch targets large enough to tap accurately (Apple recommends at least 44 × 44 points).</li>
                     <li>Give every screen one clear focus and a clear way back.</li>
@@ -487,21 +488,30 @@
                     <strong>Try it:</strong> Wireframe your app's three most important screens and connect them with arrows.
                   </div>
                 </div>
-                <div class="col-lg-5">
-                  <div class="case-study mt-0 h-100">
-                    <p class="case-label">GenWiz case study</p>
-                    <div class="row g-3 align-items-start">
-                      <div class="col-5">
-                        <div class="placeholder-box ratio-phone ph-small" role="img"
-                             aria-label="Placeholder for a GenWiz screenshot showing navigation. Not yet added.">
-                          <span class="ph-type">Screenshot</span>
-                          <span class="ph-file">genwiz-navigation.png</span>
-                        </div>
-                      </div>
-                      <div class="col-7">
-                        <p class="author-note mb-0">Author note: explain how users move between GenWiz's main screens.</p>
-                      </div>
-                    </div>
+              </div>
+              <div class="case-study">
+                <p class="case-label">GenWiz case study</p>
+                <div class="row g-4 align-items-start">
+                  <!-- two screenshots side by side -->
+                  <div class="col-sm-auto shot-pair">
+                    <img class="phone" src="assets/images/genwiz-home.jpg" width="780" height="1694" loading="lazy"
+                         alt="GenWiz home screen with a large Play button in the lower half and a tab bar along the bottom with Home, Calendar, Leaderboard, Shop, and Expeditions.">
+                    <img class="phone" src="assets/images/genwiz-quiz-hub.jpg" width="780" height="1694" loading="lazy"
+                         alt="GenWiz Quiz Hub screen with a back arrow at the top left next to the large Quiz Hub title.">
+                  </div>
+                  <div class="col-sm">
+                    <p>
+                      When designing GenWiz, I wanted the main activities to be easy to find without overwhelming the
+                      player. The bottom navigation bar provides quick access to Home, Calendar, Leaderboard, Shop, and
+                      Expeditions. The Home screen features a prominent Play button so players can easily get into a quiz.
+                    </p>
+                    <p class="mb-0">
+                      Each screen has a specific purpose, and commonly used interface elements remain consistent
+                      throughout the app. Small notification indicators help players discover available rewards and
+                      activities without interrupting their experience. Screens like the Quiz Hub have a back button at
+                      the top, so players always know how to return.
+                    </p>
+                    <p class="shot-note">Screenshots: the Home screen with the Play button and the navigation bar, and the Quiz Hub.</p>
                   </div>
                 </div>
               </div>
@@ -513,18 +523,18 @@
             <div class="step-marker" aria-hidden="true">5</div>
             <div class="step-body pbd-card">
               <h3 class="h4">Introduce gamification mechanics</h3>
-              <p><strong>Why it matters:</strong> Game mechanics make progress visible and give users short-term goals. Used well, they reinforce the app's purpose. Used carelessly, they become noise.</p>
+              <p><strong>Why it matters:</strong> Game mechanics make progress visible and give users goals they can reach soon. Used well, they reinforce the app's purpose. Used carelessly, they become noise.</p>
               <!-- grid of game mechanics (xp, levels, etc.) -->
               <div class="row g-3 mechanics">
                 <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-gold" aria-hidden="true"><use href="#i-star"></use></svg><div><strong>Experience points (XP)</strong><p>Points for completing activities. They measure effort and progress over time.</p></div></div></div>
-                <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-teal" aria-hidden="true"><use href="#i-level"></use></svg><div><strong>Levels</strong><p>Milestones reached by collecting XP. They turn long-term progress into clear steps.</p></div></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-teal" aria-hidden="true"><use href="#i-level"></use></svg><div><strong>Levels</strong><p>Milestones reached by collecting XP. They turn progress over weeks and months into clear steps.</p></div></div></div>
                 <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-coral" aria-hidden="true"><use href="#i-trophy"></use></svg><div><strong>Achievements</strong><p>Badges for specific accomplishments. They highlight skills and encourage variety.</p></div></div></div>
                 <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-teal" aria-hidden="true"><use href="#i-map"></use></svg><div><strong>Quests</strong><p>Short, defined goals such as "answer five questions today." They give each session direction.</p></div></div></div>
                 <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-gold" aria-hidden="true"><use href="#i-gift"></use></svg><div><strong>Rewards</strong><p>Coins, unlocks, or cosmetic items. They should feel earned and connect to the core activity.</p></div></div></div>
                 <div class="col-sm-6 col-lg-4"><div class="mech"><svg class="icon text-coral" aria-hidden="true"><use href="#i-scale"></use></svg><div><strong>Balance</strong><p>Tune how fast rewards arrive. Too fast feels meaningless; too slow feels discouraging.</p></div></div></div>
               </div>
               <div class="row g-4 mt-1">
-                <div class="col-lg-6">
+                <div class="col-12">
                   <h4 class="h6 text-teal">How to do it</h4>
                   <ol class="small-list">
                     <li>Start with one mechanic, usually XP with a visible progress bar, and add more only when needed.</li>
@@ -536,15 +546,10 @@
                     <strong>Try it:</strong> Experiment with these mechanics in the <a href="#practice">Practice simulator</a>.
                   </div>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-12">
                   <figure class="media-slot">
-                    <div class="placeholder-box ratio-wide" role="img"
-                         aria-label="Placeholder for original illustration 3 about gamification mechanics. Not yet added.">
-                      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-image"></use></svg>
-                      <span class="ph-type">Illustration 3 placeholder</span>
-                      <span class="ph-file">assets/images/illustration-3-gamification.png</span>
-                      <span class="ph-size">1600 × 1000 px</span>
-                    </div>
+                    <img class="img-fluid rounded-4" src="assets/images/illustration-3-gamification.svg" width="1600" height="1000" loading="lazy"
+                         alt="Map of how the game mechanics connect, using GenWiz as the example. Completing a quiz sits in the center. On the left, daily challenges, quests, and streaks are reasons to play, with arrows into the quiz. On the right, each quiz earns XP, which leads to levels and ranks, and coins, which are spent in the Shop on power ups and cosmetics. A dotted arrow shows power ups helping with the next quiz, and an arrow up leads to achievements. A note at the bottom reads: XP and coins are awarded once a quiz is finished, not after every question.">
                     <figcaption>Illustration 3: How XP, levels, achievements, quests, and rewards connect.</figcaption>
                   </figure>
                 </div>
@@ -552,15 +557,25 @@
               <div class="case-study">
                 <p class="case-label">GenWiz case study</p>
                 <div class="row g-4 align-items-start">
-                  <div class="col-sm-4 col-md-3">
-                    <div class="placeholder-box ratio-phone ph-small" role="img"
-                         aria-label="Placeholder for a GenWiz screenshot showing a motivation or reward feature. Not yet added.">
-                      <span class="ph-type">Screenshot</span>
-                      <span class="ph-file">genwiz-gamification.png</span>
-                    </div>
+                  <!-- two screenshots side by side -->
+                  <div class="col-sm-auto shot-pair">
+                    <img class="phone" src="assets/images/genwiz-shop.jpg" width="780" height="1694" loading="lazy"
+                         alt="GenWiz Shop screen showing the coin balance, a Scholar Chest reward, and power ups that can be bought with coins.">
+                    <img class="phone" src="assets/images/genwiz-customization.jpg" width="780" height="1694" loading="lazy"
+                         alt="GenWiz avatar customization screen showing an Epic avatar named Axie and a grid of avatars, some unlocked and some locked.">
                   </div>
-                  <div class="col-sm-8 col-md-9">
-                    <p class="author-note mb-0">Author note: describe which game mechanics GenWiz actually uses and why.</p>
+                  <div class="col-sm">
+                    <p>
+                      Gamification is a major part of GenWiz. Players earn XP by completing quizzes, allowing them to
+                      level up and progress through different ranks. They also earn coins that can be spent on power ups,
+                      avatars, and other cosmetic items.
+                    </p>
+                    <p class="mb-0">
+                      Daily challenges and quests give players additional goals, while streaks encourage consistency and
+                      achievements recognize specific accomplishments. I designed these systems to give players a sense
+                      of progression beyond simply answering questions, making learning feel more rewarding over time.
+                    </p>
+                    <p class="shot-note">Screenshots: the Shop, where coins buy power ups, and avatar customization, where players unlock new looks.</p>
                   </div>
                 </div>
               </div>
