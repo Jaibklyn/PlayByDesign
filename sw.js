@@ -1,5 +1,5 @@
 // Bump this when files change (see README)
-const CACHE_VERSION = 'pbd-v20';
+const CACHE_VERSION = 'pbd-v22';
 
 // Must exist or install fails
 const CORE_ASSETS = [
@@ -30,6 +30,9 @@ const MEDIA_ASSETS = [
   './assets/images/genwiz-customization.jpg',
   './assets/images/genwiz-home.jpg',
   './assets/images/genwiz-shop.jpg',
+  './assets/images/genwiz-home-400.jpg',
+  './assets/images/genwiz-shop-400.jpg',
+  './assets/images/genwiz-customization-400.jpg',
   './assets/images/genwiz-quiz.jpg',
   './assets/images/genwiz-splash.jpg',
   './assets/images/genwiz-quiz-hub.jpg',

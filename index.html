@@ -112,10 +112,18 @@
             <!-- 3 genwiz screenshots fanned out, home screen in the middle -->
             <figure class="hero-phones">
               <img class="phone phone-side phone-left" src="assets/images/genwiz-customization.jpg" width="780" height="1694"
+                   srcset="assets/images/genwiz-customization-400.jpg 400w, assets/images/genwiz-customization.jpg 780w"
+                   loading="lazy"
+                   sizes="(min-width: 992px) 200px, 36vw"
                    alt="GenWiz avatar customization screen showing an Epic avatar named Axie and a grid of avatars, some unlocked and some locked.">
               <img class="phone phone-center" src="assets/images/genwiz-home.jpg" width="780" height="1694"
+                   srcset="assets/images/genwiz-home-400.jpg 400w, assets/images/genwiz-home.jpg 780w"
+                   sizes="(min-width: 992px) 240px, 44vw"
                    alt="GenWiz home screen showing the player's level and XP progress bar, streak and coin counts, a Play button, and three daily challenges.">
               <img class="phone phone-side phone-right" src="assets/images/genwiz-shop.jpg" width="780" height="1694"
+                   srcset="assets/images/genwiz-shop-400.jpg 400w, assets/images/genwiz-shop.jpg 780w"
+                   loading="lazy"
+                   sizes="(min-width: 992px) 200px, 36vw"
                    alt="GenWiz Shop screen showing the coin balance, a Scholar Chest reward, and power ups that can be bought with coins.">
               <figcaption>GenWiz: avatar customization, the home screen, and the Shop.</figcaption>
             </figure>
@@ -957,8 +965,8 @@
   </footer>
 
   <!-- scripts: bootstrap (menu etc.), then the simulator, then main site stuff -->
-  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="js/simulator.js"></script>
-  <script src="js/main.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="js/simulator.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

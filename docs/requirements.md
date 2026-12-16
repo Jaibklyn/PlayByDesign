@@ -64,7 +64,7 @@ Last updated: 2026-12-15. Tests so far ran in headless Google Chrome (desktop) o
 - [~] Installable. Chrome offered the install prompt (the "Install app" button appeared), but the app has not been installed and screenshotted on a device.
 - [x] Instructional media cached for offline use: images, video, captions, and audio are in `MEDIA_ASSETS`. Tested with the local server stopped: the page loads, and the audio and video play and seek from the cache
 - [ ] Tested on iOS Safari (Add to Home Screen) and Android Chrome
-- [ ] Lighthouse PWA and accessibility audit
+- [x] Lighthouse audit (v12.8, 2026-12-15; v12 no longer has a separate PWA category). With gzip like GitHub Pages: mobile 93 / 100 / 100 / 100 and desktop 100 / 100 / 100 / 100 (Performance / Accessibility / Best Practices / SEO). Recheck on the live URL after publishing
 
 ## Deliverables (prepared by the student)
 
