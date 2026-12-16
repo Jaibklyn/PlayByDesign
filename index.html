@@ -45,6 +45,7 @@
     <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
@@ -787,7 +788,7 @@
         <header class="section-header">
           <p class="section-num">Section 05</p>
           <h2 id="tips-title" class="section-title">Tips &amp; Resources</h2>
-          <p class="section-lead">Practical advice to keep in mind as you design, followed by trusted references for further learning.</p>
+          <p class="section-lead">Practical advice to keep in mind as you design, common mistakes to watch for, and trusted references for further learning.</p>
         </header>
 
         <!-- six tip cards -->
@@ -796,7 +797,7 @@
             <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
             <h3 class="h5">Mobile UI design</h3>
             <ul class="small-list">
-              <li>Design for one-handed use and keep key actions within thumb reach.</li>
+              <li>Design for use with one hand and keep key actions within thumb reach.</li>
               <li>Show one main task per screen.</li>
               <li>Use platform conventions so the app feels familiar.</li>
               <li>Leave generous spacing around tappable items.</li>
@@ -837,7 +838,7 @@
             <h3 class="h5">Avoid excessive gamification</h3>
             <ul class="small-list">
               <li>Do not add points or badges to every action.</li>
-              <li>Avoid guilt-based pressure, such as harsh streak penalties.</li>
+              <li>Avoid pressure that relies on guilt, such as harsh streak penalties.</li>
               <li>Keep game layers optional where possible.</li>
               <li>If rewards distract from the real task, remove some.</li>
             </ul>
@@ -852,6 +853,44 @@
               <li>Change one thing at a time and test again.</li>
             </ul>
           </div></article>
+        </div>
+
+        <!-- common mistakes, one for each tutorial step -->
+        <h3 class="h4 mt-5 mb-2" id="mistakes">Common mistakes</h3>
+        <p class="text-muted-pbd mb-3">Beginners often run into these. Each one matches a step in the tutorial, so you can jump back and review it.</p>
+        <div class="pbd-card">
+          <ol class="mistakes list-unstyled mb-0">
+            <li class="mistake">
+              <a class="mistake-step" href="#step-1">Step 1</a>
+              <p class="mistake-what"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><span class="visually-hidden">Mistake: </span>Designing screens before deciding who the app is for.</span></p>
+              <p class="mistake-fix"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><strong>Instead:</strong> Write your purpose statement and name your audience first, then design.</span></p>
+            </li>
+            <li class="mistake">
+              <a class="mistake-step" href="#step-2">Step 2</a>
+              <p class="mistake-what"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><span class="visually-hidden">Mistake: </span>Piling on features before the core loop works.</span></p>
+              <p class="mistake-fix"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><strong>Instead:</strong> Make one small loop of action, feedback, and reward feel great before adding more.</span></p>
+            </li>
+            <li class="mistake">
+              <a class="mistake-step" href="#step-3">Step 3</a>
+              <p class="mistake-what"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><span class="visually-hidden">Mistake: </span>Using a new color or font on every screen.</span></p>
+              <p class="mistake-fix"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><strong>Instead:</strong> Pick a small palette, give each color one job, and reuse it everywhere.</span></p>
+            </li>
+            <li class="mistake">
+              <a class="mistake-step" href="#step-4">Step 4</a>
+              <p class="mistake-what"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><span class="visually-hidden">Mistake: </span>Tiny buttons and navigation that hides the main action.</span></p>
+              <p class="mistake-fix"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><strong>Instead:</strong> Make tap targets at least 44 points and keep the main action one tap away.</span></p>
+            </li>
+            <li class="mistake">
+              <a class="mistake-step" href="#step-5">Step 5</a>
+              <p class="mistake-what"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><span class="visually-hidden">Mistake: </span>Rewards that don't lead anywhere.</span></p>
+              <p class="mistake-fix"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><strong>Instead:</strong> Connect every reward to something, such as coins that unlock power ups or new looks.</span></p>
+            </li>
+            <li class="mistake">
+              <a class="mistake-step" href="#step-6">Step 6</a>
+              <p class="mistake-what"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span><span class="visually-hidden">Mistake: </span>Asking people if they like it instead of watching them use it.</span></p>
+              <p class="mistake-fix"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span><strong>Instead:</strong> Give testers a task, stay quiet, and note where they get stuck.</span></p>
+            </li>
+          </ol>
         </div>
 
         <!-- external links -->

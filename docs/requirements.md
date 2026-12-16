@@ -22,7 +22,7 @@ Last updated: 2026-12-15. Tests so far ran in headless Google Chrome (desktop) o
 - [x] 3. Tutorial: six steps with media slots
 - [x] 4. Practice: interactive simulator
 - [x] 5. Tips & Resources: six tip areas and eight external resources (all links returned HTTP 200 on 2026-12-15)
-- [ ] Tips & Resources: "common mistakes" (named in the brief; no section for it yet)
+- [x] Tips & Resources: "common mistakes" section (six mistakes, one per tutorial step, each with a fix and a link back; checked at 1440 and 390 px)
 - [x] GenWiz case study text written by the author: Home and all six tutorial steps
 
 ## Simulator
