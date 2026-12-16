@@ -384,7 +384,7 @@
               </div>
               <div class="case-study">
                 <p class="case-label">GenWiz case study</p>
-                <div class="row g-3 align-items-center">
+                <div class="row g-4 align-items-start">
                   <div class="col-sm-auto">
                     <img class="phone w-100" src="assets/images/genwiz-quiz.jpg" width="780" height="1694" loading="lazy"
                          alt="GenWiz quiz screen asking which country a flag belongs to, with four answer choices, a progress bar, and a streak of 3.">
@@ -398,6 +398,8 @@
                       These systems give players a sense of accomplishment and progression while encouraging them to
                       continue playing and learning.
                     </p>
+                    <!-- what the screenshot shows -->
+                    <p class="shot-note">Screenshot: a Flag Match quiz in progress, with the streak counter, the progress bar, and three power ups at the bottom.</p>
                   </div>
                 </div>
               </div>
@@ -409,43 +411,56 @@
             <div class="step-marker" aria-hidden="true">3</div>
             <div class="step-body pbd-card">
               <h3 class="h4">Establish a visual identity</h3>
-              <p><strong>Why it matters:</strong> A consistent look makes an app feel trustworthy and easy to learn. When colors and shapes always mean the same thing, users stop thinking about the interface and focus on the activity.</p>
+              <p>Turn the personality and color ideas from <a href="#getting-started">Getting Started</a> into a style sheet you can build from.</p>
+              <p><strong>Why it matters:</strong> A visual identity gives your app its own personality. When the colors, type, icons, artwork, and interface all follow the same rules, the app feels polished and recognizable, and users can focus on the activity instead of figuring out the screen.</p>
               <div class="row g-4">
-                <div class="col-lg-6">
+                <div class="col-12">
                   <h4 class="h6 text-teal">How to do it</h4>
                   <ol class="small-list">
-                    <li>Choose three to five adjectives for your app's personality (for example: playful, smart, calm).</li>
-                    <li>Pick a background, a surface color, one action color, and one reward color.</li>
-                    <li>Choose one or two readable typefaces and define sizes for titles, body text, and labels.</li>
-                    <li>Design an app icon and a small set of icons in one consistent style.</li>
-                    <li>Check that text and background colors meet contrast guidelines.</li>
+                    <li><strong>Color palette:</strong> Pick a background, a surface color, and a few accent colors, and give each accent one job, such as actions or rewards. Make sure text stands out clearly against every background.</li>
+                    <li><strong>Typography:</strong> Choose one or two readable typefaces and set sizes for titles, body text, and labels.</li>
+                    <li><strong>Iconography:</strong> Design an app icon and a set of icons that share one style, such as the same rounded corners and line weight.</li>
+                    <li><strong>Custom artwork:</strong> Add illustrations, backgrounds, or a mascot that use your palette and give the app character.</li>
+                    <li><strong>Consistent UI styling:</strong> Use the same corner shapes, spacing, and button styles on every screen, so similar things always look alike.</li>
                   </ol>
+                  <p>Together, these elements give an app its personality. Keeping them consistent is what keeps it easy to use.</p>
                   <div class="try-it">
-                    <strong>Try it:</strong> Build a one-page style sheet with your colors, fonts, and three icons.
+                    <strong>Try it:</strong> Make a style sheet on a single page with your colors, fonts, three icons, and one piece of artwork.
                   </div>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-12">
                   <figure class="media-slot">
-                    <div class="placeholder-box ratio-wide" role="img"
-                         aria-label="Placeholder for original illustration 2 about building a visual identity. Not yet added.">
-                      <svg class="icon icon-lg" aria-hidden="true"><use href="#i-image"></use></svg>
-                      <span class="ph-type">Illustration 2 placeholder</span>
-                      <span class="ph-file">assets/images/illustration-2-visual-identity.png</span>
-                      <span class="ph-size">1600 × 1000 px</span>
-                    </div>
-                    <figcaption>Illustration 2: The building blocks of a visual identity.</figcaption>
+                    <img class="img-fluid rounded-4" src="assets/images/illustration-2-visual-identity.svg" width="1600" height="1000" loading="lazy"
+                         alt="Visual identity board using GenWiz as the example, in five panels. 1 Color palette: background, cards, glow blue for actions, gold for coins, teal for XP, green for correct, red for wrong, and cream for Wiz and speech bubbles. 2 Typography: SF Rounded at title, card title, body, and caption sizes. 3 Iconography: coin, XP, streak flame, Clue Scroll, Balance Orb, and Reveal Book icons in one rounded, colorful style. 4 Custom artwork: Wiz the mascot and the Capital Quest quiz art. 5 UI styling: a rounded Play button, category chips, and a level progress card.">
+                    <figcaption>Illustration 2: A visual identity board, with GenWiz as the example.</figcaption>
                   </figure>
                 </div>
               </div>
               <div class="case-study">
                 <p class="case-label">GenWiz case study</p>
-                <div class="row g-3 align-items-center">
-                  <div class="col-sm-auto">
-                    <img class="phone w-100" src="assets/images/genwiz-splash.jpg" width="780" height="1694" loading="lazy"
-                         alt="GenWiz splash screen with the GenWiz mascot inside a glowing ring, the GenWiz! wordmark, and faint science and learning icons on a dark blue background.">
+                <div class="row g-4 align-items-start">
+                  <!-- two screenshots side by side -->
+                  <div class="col-sm-auto shot-pair">
+                    <img class="phone" src="assets/images/genwiz-splash.jpg" width="780" height="1694" loading="lazy"
+                         alt="GenWiz splash screen with Wiz the mascot inside a glowing ring, the GenWiz! wordmark, and faint science and learning icons on a dark navy background.">
+                    <img class="phone" src="assets/images/genwiz-quiz-hub.jpg" width="780" height="1694" loading="lazy"
+                         alt="GenWiz Quiz Hub with rounded category chips, a featured Capital Quest card, and rows of colorful illustrated quiz icons on a dark navy background.">
                   </div>
                   <div class="col-sm">
-                    <p class="author-note mb-0">Author note: describe GenWiz's colors, typography, and icon choices, and how Play by Design's identity differs.</p>
+                    <p>
+                      GenWiz always runs in dark mode, with a deep navy background and lighter navy cards so bright
+                      colors stand out. Each color has one job: glow blue, taken from the glowing question mark on the
+                      app icon, marks actions like the Play button, gold always means coins, teal means XP, and green
+                      and red show right and wrong answers. All text uses SF Rounded, Apple's rounded system font,
+                      which feels friendly and still scales for people who need larger text.
+                    </p>
+                    <p class="mb-0">
+                      Rounded shapes carry through the icons, buttons, and cards, and custom illustrations give every
+                      quiz and subject its own colorful artwork. My mascot, Wiz, ties it all together in the same cream,
+                      teal, and navy. Play by Design draws on this same identity, since GenWiz is the case study for
+                      this guide.
+                    </p>
+                    <p class="shot-note">Screenshots: the splash screen with Wiz and the GenWiz wordmark, and the Quiz Hub with its illustrated quiz icons.</p>
                   </div>
                 </div>
               </div>
@@ -475,7 +490,7 @@
                 <div class="col-lg-5">
                   <div class="case-study mt-0 h-100">
                     <p class="case-label">GenWiz case study</p>
-                    <div class="row g-3 align-items-center">
+                    <div class="row g-3 align-items-start">
                       <div class="col-5">
                         <div class="placeholder-box ratio-phone ph-small" role="img"
                              aria-label="Placeholder for a GenWiz screenshot showing navigation. Not yet added.">
@@ -536,7 +551,7 @@
               </div>
               <div class="case-study">
                 <p class="case-label">GenWiz case study</p>
-                <div class="row g-3 align-items-center">
+                <div class="row g-4 align-items-start">
                   <div class="col-sm-4 col-md-3">
                     <div class="placeholder-box ratio-phone ph-small" role="img"
                          aria-label="Placeholder for a GenWiz screenshot showing a motivation or reward feature. Not yet added.">

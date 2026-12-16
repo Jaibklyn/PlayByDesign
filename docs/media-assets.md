@@ -7,19 +7,19 @@ Every slot on the site is currently a labeled placeholder (a dashed box that sho
 | # | Asset | File path | Suggested size / format | Where it appears |
 |---|-------|-----------|-------------------------|------------------|
 | 1 | GenWiz hero screenshots (done) | `assets/images/genwiz-customization.jpg`, `genwiz-home.jpg`, `genwiz-shop.jpg` | 780 px wide JPEG | Home hero |
-| 2 | GenWiz screenshot: main activity / core loop | `assets/images/genwiz-core-loop.jpg` | 780 px wide JPEG | Tutorial step 2 |
-| 3 | GenWiz screenshot: visual style | `assets/images/genwiz-visual-identity.jpg` | 780 px wide JPEG | Tutorial step 3 |
+| 2 | GenWiz screenshot: main activity / core loop (done) | `assets/images/genwiz-quiz.jpg` | 780 px wide JPEG | Tutorial step 2 |
+| 3 | GenWiz screenshots: visual style (done) | `assets/images/genwiz-splash.jpg`, `genwiz-quiz-hub.jpg` | 780 px wide JPEG | Tutorial step 3 |
 | 4 | GenWiz screenshot: navigation | `assets/images/genwiz-navigation.jpg` | 780 px wide JPEG | Tutorial step 4 |
 | 5 | GenWiz screenshot: motivation or reward feature | `assets/images/genwiz-gamification.jpg` | 780 px wide JPEG | Tutorial step 5 |
 | 6 | Original illustration 1: purpose and audience | `assets/images/illustration-1-purpose.png` | 1600 × 1000 px (16:10), PNG, WebP, or SVG | Tutorial step 1 |
-| 7 | Original illustration 2: visual identity | `assets/images/illustration-2-visual-identity.png` | 1600 × 1000 px (16:10) | Tutorial step 3 |
+| 7 | Original illustration 2: visual identity board (done) | `assets/images/illustration-2-visual-identity.svg` | 1600 × 1000 px (16:10) | Tutorial step 3 |
 | 8 | Original illustration 3: gamification mechanics | `assets/images/illustration-3-gamification.png` | 1600 × 1000 px (16:10) | Tutorial step 5 |
-| 9 | Annotated engagement-loop diagram | `assets/images/engagement-loop-diagram.svg` | 1600 × 1200 px (4:3), PNG or SVG | Tutorial step 2 |
+| 9 | Annotated engagement loop diagram (done) | `assets/images/engagement-loop-diagram.svg` | 1600 × 1200 px (4:3), PNG or SVG | Tutorial step 2 |
 | 10 | Instructional video with narration | `assets/video/play-by-design-tutorial.mp4` | 1920 × 1080, MP4 (H.264 video + AAC audio), ideally < 50 MB | Tutorial intro |
 | 11 | Video poster image | `assets/video/tutorial-poster.jpg` | 1280 × 720 px JPG | Tutorial intro |
 | 12 | Video captions | `assets/video/play-by-design-tutorial.vtt` | WebVTT text file | Tutorial intro |
 
-Also processed and ready for the tutorial: `genwiz-quiz.jpg`, `genwiz-quiz-hub.jpg`, and `genwiz-splash.jpg`.
+All processed GenWiz screenshots are now in use.
 
 To convert a full size iPhone screenshot: `sips -s format jpeg -s formatOptions 82 --resampleWidth 780 input.PNG --out output.jpg`.
 
