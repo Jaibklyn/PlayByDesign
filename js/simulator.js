@@ -303,10 +303,10 @@
     });
     var html =
       '<p class="fb-title mb-1 ' + (correct ? 'fb-correct">Correct!' : 'fb-wrong">Not quite.') + '</p>' +
-      '<p class="mb-1"></p>' +
+      '<p class="fb-explain mb-1"></p>' +
       '<p class="fb-reward mb-0">' + extras.join(' ') + '</p>';
     el.feedback.innerHTML = html;
-    el.feedback.querySelector('p.mb-1').textContent = q.explain;
+    el.feedback.querySelector('.fb-explain').textContent = q.explain;
 
     state.qIndex += 1;
     state.removed = [];
@@ -348,7 +348,7 @@
         b.textContent = text;
         mo.appendChild(b);
       });
-      mf.innerHTML = '<p class="fb-title mb-1">Not quite.</p><p class="mb-1"></p><p class="fb-reward mb-0"></p>';
+      mf.innerHTML = '<p class="fb-title mb-1">Not quite.</p><p class="fb-explain mb-1"></p><p class="fb-reward mb-0"></p>';
       mf.children[1].textContent = q.explain;
       mf.children[2].textContent = worstReward;
       maxQ = Math.max(maxQ, mq.getBoundingClientRect().height);

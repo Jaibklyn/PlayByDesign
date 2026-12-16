@@ -6,6 +6,8 @@ An educational website and Progressive Web App (PWA) that teaches beginners how 
 
 Final project for CISC 3630 Multimedia Computing, Brooklyn College.
 
+**Live site:** <https://jaibklyn.github.io/PlayByDesign/> (the path is case sensitive)
+
 ## Technology
 
 - HTML5, CSS3, vanilla JavaScript
@@ -42,14 +44,14 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000/>.
 
-To test the GitHub Pages path (`/play-by-design/`) locally:
+To test the GitHub Pages path (`/PlayByDesign/`) locally:
 
 ```sh
-mkdir -p /tmp/pbd-site && ln -sfn "$PWD" /tmp/pbd-site/play-by-design
+mkdir -p /tmp/pbd-site && ln -sfn "$PWD" /tmp/pbd-site/PlayByDesign
 cd /tmp/pbd-site && python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/play-by-design/>.
+Then open <http://localhost:8000/PlayByDesign/>.
 
 ### Test offline mode
 
@@ -70,7 +72,7 @@ The service worker saves files in a versioned cache. When you add or change file
 
 Notes:
 
-- Use relative paths that start with `./` (for example `./assets/images/genwiz-quiz.jpg`) so the site works under `/play-by-design/` on GitHub Pages.
+- Use relative paths that start with `./` (for example `./assets/images/genwiz-quiz.jpg`) so the site works under `/PlayByDesign/` on GitHub Pages.
 - The service worker always tries the network first, so edits to HTML, CSS, and JS show up on a normal reload. The cache is only used when offline.
 - Still increase `CACHE_VERSION` when you add files to the lists, so the new files get saved for offline use and old caches are cleaned up.
 - Video is streamed from the network and is not cached for offline use (see `docs/requirements.md`).

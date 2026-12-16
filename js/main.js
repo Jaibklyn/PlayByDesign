@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // Relative path so it works under /play-by-design/ on GitHub Pages
+  // Relative path so it works under /PlayByDesign/ on GitHub Pages
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function (err) {

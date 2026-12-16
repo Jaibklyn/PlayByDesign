@@ -1,5 +1,5 @@
 // Bump this when files change (see README)
-const CACHE_VERSION = 'pbd-v22';
+const CACHE_VERSION = 'pbd-v23';
 
 // Must exist or install fails
 const CORE_ASSETS = [
